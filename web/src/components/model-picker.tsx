@@ -428,7 +428,7 @@ function logicalCapabilitySummary(spec: NonNullable<NonNullable<AiConfig["channe
     const values: string[] = [];
     values.push(...(spec.operations || []).map((operation) => operationLabels[operation] || operation));
     for (const [name, constraint] of Object.entries(spec.inputs || {})) {
-        if (constraint.max <= 0) continue;
+        if (constraint.max <= 0 && !constraint.unlimited) continue;
         const definition = inputLabels[name];
         if (!definition) continue;
         values.push(spec.capability === "text" ? `支持${definition.label}` : `${definition.label}最多 ${constraint.max}${definition.unit}`);

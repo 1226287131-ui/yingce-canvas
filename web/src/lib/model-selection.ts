@@ -145,6 +145,7 @@ export function modelCompatibilityError(config: AiConfig, model: string, require
         if (visualInputCount > profile.references.maxImages) return `最多支持 ${profile.references.maxImages} 张参考图`;
         if (input.videoCount > profile.references.maxVideos) return `最多支持 ${profile.references.maxVideos} 个参考视频`;
         if (input.audioCount > profile.references.maxAudios) return `最多支持 ${profile.references.maxAudios} 个参考音频`;
+        if (profile.references.maxTotalReferences && visualInputCount + input.videoCount + input.audioCount > profile.references.maxTotalReferences) return `参考素材合计最多支持 ${profile.references.maxTotalReferences} 个`;
         const operation = resolveVideoOperation(input, requirements.videoOperation);
         if (operation !== "concat" && !profile.operations.includes(operation)) return `不支持${videoOperationLabel(operation)}`;
         return "";
@@ -154,7 +155,7 @@ export function modelCompatibilityError(config: AiConfig, model: string, require
 
     if (capability === "text") {
         const text = modelCapabilityConfigFor(config, model).text;
-        if (input.imageCount > (text?.references.maxImages ?? 0)) return `最多支持 ${(text?.references.maxImages ?? 0)} 张参考图`;
+        if (text && text.references.maxImages > 0 && input.imageCount > text.references.maxImages) return `最多支持 ${text.references.maxImages} 张参考图`;
         if (input.videoCount > (text?.references.maxVideos ?? 0)) return `最多支持 ${(text?.references.maxVideos ?? 0)} 个参考视频`;
         if (input.audioCount > 0) return "文本模型不支持参考音频";
         return "";
@@ -216,7 +217,7 @@ function logicalModelCompatibilityError(spec: NonNullable<NonNullable<AiConfig["
     for (const [kind, count] of Object.entries(counts)) {
         const constraint = spec.inputs?.[kind];
         if (!constraint && count > 0) return `不支持${kind}输入`;
-        if (constraint && (count < constraint.min || count > constraint.max)) return `${kind}输入需为 ${constraint.min}-${constraint.max} 个`;
+        if (constraint && (count < constraint.min || (!constraint.unlimited && count > constraint.max))) return `${kind}输入需为 ${constraint.min}-${constraint.unlimited ? "不限" : constraint.max} 个`;
     }
     const operation = requirements.capability === "video" && input ? resolveVideoOperation(input, requirements.videoOperation) : requirements.videoOperation;
     if (operation && spec.operations?.length && !spec.operations.includes(operation)) return "不支持当前生成模式";

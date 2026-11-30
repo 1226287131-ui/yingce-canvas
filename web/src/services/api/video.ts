@@ -41,7 +41,7 @@ export async function createVideoGenerationTask(config: AiConfig, prompt: string
     const requestConfig = resolveModelRequestConfig(config, selectedModel);
     assertVideoConfig(requestConfig, requestConfig.model);
     assertVideoCapability(modelCapabilityConfigFor(config, selectedModel).video!, references, videoReferences, audioReferences, config.videoSeconds);
-    if (LEGACY_CANVAS_VIDEO_PROTOCOLS.includes(requestConfig.interfaceType || "")) {
+    if (LEGACY_CANVAS_VIDEO_PROTOCOLS.includes(requestConfig.interfaceType || "") || requestConfig.interfaceType === "kk-api-video" || requestConfig.interfaceType === "kk-api-minimax-h3") {
         const task = await submitBackendGenerationTask({ mode: "video", prompt, config: { ...config, model: selectedModel }, referenceImages: references, referenceVideos: videoReferences, referenceAudios: audioReferences, signal: options?.signal });
         return { id: task.id, provider: "backend", model: selectedModel };
     }

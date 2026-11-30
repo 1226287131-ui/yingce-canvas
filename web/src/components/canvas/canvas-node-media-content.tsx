@@ -21,6 +21,7 @@ import { type CanvasTheme } from "@/lib/canvas-theme";
 import { fitImageMaterialNodeSize, fitImageNodeSize } from "@/lib/canvas/canvas-node-size";
 import { getActiveUserScope } from "@/lib/user-scope";
 import { prepareCanvasImage } from "@/services/canvas-image-loader";
+import { resolveImageUrl } from "@/services/image-storage";
 import { getResourceAccess, refreshResource, resourceIdFromStorageKey, resolveResourceAccessURL } from "@/services/api/resources";
 import type { CanvasNodeContentProps } from "./canvas-node-content";
 import { ErrorContent, LoadingContent } from "./canvas-node-status-content";
@@ -475,8 +476,9 @@ export function ImageContent({
     batchRecovering,
     onToggleBatch,
 }: Pick<CanvasNodeContentProps, "renderLOD" | "node" | "theme" | "isBatchRoot" | "batchCount" | "batchPreviewNodes" | "batchExpanded" | "batchOpening" | "batchRecovering" | "onToggleBatch">) {
-    const imageContainerRef = useRef<HTMLDivElement>(null);
-    const nearViewport = useNearViewport(imageContainerRef, renderLOD !== "shell");
+    // The render model already checks world-space bounds. A second DOM observer
+    // can miss images inside the transformed/clipped canvas even while visible.
+    const nearViewport = renderLOD !== "shell";
     const resourceVariant = renderLOD === "full" && (node.metadata?.imageLayer || node.metadata?.imageLayerGroup) ? "original" : "thumbnail";
     const { url, loading, originalWidth, originalHeight } = useNodeResourceUrl(node, nearViewport, resourceVariant);
     const importedFromLibTV = node.metadata?.importSource?.provider === "libtv";
@@ -530,7 +532,7 @@ export function ImageContent({
             theme={theme}
             onToggleBatch={onToggleBatch}
         >
-            <div ref={imageContainerRef} className="relative h-full w-full overflow-hidden rounded-[var(--node-radius)]">
+            <div className="relative h-full w-full overflow-hidden rounded-[var(--node-radius)]">
                 <RetainedCanvasImage
                     identity={`${getActiveUserScope()}:${node.id}:${node.metadata?.storageKey || node.metadata?.content || "empty"}`}
                     src={url}
@@ -612,9 +614,9 @@ export function RetainedCanvasImage({
                 const resourceId = target.storageKey?.startsWith("resource:") ? target.storageKey.slice("resource:".length) : "";
                 if (!resourceId) return;
                 try {
-                    const access = await getResourceAccess(target.storageKey, "display", "original");
+                    const access = await getResourceAccess(target.storageKey, "display", "original", "", { forceRefresh: true });
                     const originalURL = resolveResourceAccessURL(access.url);
-                    if (!isCurrent() || !originalURL || originalURL === target.src) return;
+                    if (!isCurrent() || !originalURL) return;
                     const original = await prepareCanvasImage(originalURL, controller.signal);
                     if (!isCurrent()) return;
                     currentRef.current.fitToImage(original, { width: access.originalWidth, height: access.originalHeight });
@@ -679,6 +681,20 @@ export function useNodeResourceUrl(node: CanvasNodeData, eager: boolean, variant
 
     useEffect(() => {
         if (!isRemoteResource) {
+            if (isLazyVisual && eager && storageKey) {
+                let cancelled = false;
+                // A persisted blob URL belongs to the previous page. Recover the
+                // file by storage key, as the full-size preview does, before decoding.
+                setResolved({ identity, url: "", loading: true });
+                void resolveImageUrl(storageKey, fallback)
+                    .then((url) => {
+                        if (!cancelled && getActiveUserScope() === scope) setResolved({ identity, url, loading: false });
+                    })
+                    .catch(() => {
+                        if (!cancelled && getActiveUserScope() === scope) setResolved({ identity, url: fallback, loading: false });
+                    });
+                return () => { cancelled = true; };
+            }
             setResolved({ identity, url: isLazyVisual && !eager ? "" : fallback, loading: false });
             return;
         }
@@ -698,7 +714,7 @@ export function useNodeResourceUrl(node: CanvasNodeData, eager: boolean, variant
         return () => {
             cancelled = true;
         };
-    }, [eager, fallback, identity, isLazyVisual, isRemoteResource, storageKey, variant]);
+    }, [eager, fallback, identity, isLazyVisual, isRemoteResource, scope, storageKey, variant]);
 
     const isThumbnail = variant === "thumbnail";
     return { url: current.url, loading: current.loading, originalWidth: isThumbnail ? current.originalWidth : undefined, originalHeight: isThumbnail ? current.originalHeight : undefined };

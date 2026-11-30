@@ -38,6 +38,14 @@ type TextReferenceConfig struct {
 	MaxVideoBytes  int64 `json:"maxVideoBytes"`
 }
 
+// maxTextReferenceImages 是后台能力编辑器允许配置的最大参考图片数。
+// 文本模型的 maxImages 使用 0 表示不限；正数仍表示具体上限。
+const maxTextReferenceImages = 100
+
+func textReferenceImageLimitExceeded(limit, count int) bool {
+	return limit > 0 && count > limit
+}
+
 type ImageCapabilityConfig struct {
 	Parameters []protocolcontract.ImageParameter `json:"parameters"`
 	References ImageReferenceConfig              `json:"references"`
@@ -117,16 +125,19 @@ type VideoScreenSpecConfig struct {
 }
 
 type VideoReferenceConfig struct {
-	PromptMaxChars   int   `json:"promptMaxChars"`
-	MinImages        int   `json:"minImages"`
-	MaxImages        int   `json:"maxImages"`
-	MaxImageBytes    int64 `json:"maxImageBytes"`
-	MaxVideos        int   `json:"maxVideos"`
-	MaxVideoBytes    int64 `json:"maxVideoBytes"`
-	MaxVideoDuration int   `json:"maxVideoDurationSeconds"`
-	MaxAudios        int   `json:"maxAudios"`
-	MaxAudioBytes    int64 `json:"maxAudioBytes"`
-	MaxAudioDuration int   `json:"maxAudioDurationSeconds"`
+	PromptMaxChars           int   `json:"promptMaxChars"`
+	MinImages                int   `json:"minImages"`
+	MaxImages                int   `json:"maxImages"`
+	MaxImageBytes            int64 `json:"maxImageBytes"`
+	MaxVideos                int   `json:"maxVideos"`
+	MaxVideoBytes            int64 `json:"maxVideoBytes"`
+	MaxVideoDuration         int   `json:"maxVideoDurationSeconds"`
+	MaxAudios                int   `json:"maxAudios"`
+	MaxAudioBytes            int64 `json:"maxAudioBytes"`
+	MaxAudioDuration         int   `json:"maxAudioDurationSeconds"`
+	MaxTotalReferences       int   `json:"maxTotalReferences,omitempty"`
+	MaxTotalVideoDuration    int   `json:"maxTotalVideoDurationSeconds,omitempty"`
+	MaxCombinedVideoDuration int   `json:"maxCombinedVideoDurationSeconds,omitempty"`
 }
 
 // DefaultVideoPromptMaxChars 是普通视频模型提示词字符数的默认上限。
@@ -452,7 +463,11 @@ func CapabilitySpecFromModelCapabilityConfig(config *ModelCapabilityConfig, capa
 		if config.Text == nil {
 			return spec, BadAuthRequest("渠道文本模型尚未配置能力参数")
 		}
-		addInputConstraint(spec.Inputs, "image", 0, config.Text.References.MaxImages)
+		if config.Text.References.MaxImages == 0 {
+			spec.Inputs["image"] = InputConstraint{Min: 0, Unlimited: true}
+		} else {
+			addInputConstraint(spec.Inputs, "image", 0, config.Text.References.MaxImages)
+		}
 		addInputConstraint(spec.Inputs, "video", 0, config.Text.References.MaxVideos)
 	case "image":
 		if config.Image == nil {

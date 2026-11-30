@@ -8,7 +8,7 @@ import { buildAssetMentionReferences, canvasResourceMentionToken, findCanvasReso
 import { useAssetStore } from "@/stores/use-asset-store";
 import { useResolvedCanvasResourceReferences } from "./use-resolved-canvas-resource-references";
 import { InlineReferencePreview, referencePreviewUrl, syncInlineMentionPreviews } from "./canvas-mention-chips";
-import { MentionMenu, clamp, mentionCaretRect } from "./canvas-mention-menu";
+import { MentionMenu, clamp, mentionCaretRect, mentionPortalContainer } from "./canvas-mention-menu";
 import { getEditableSelection, renderEditableContent, serializeEditableValue, setEditableSelection } from "./canvas-mention-editable";
 import { mapCanvasTextOffset, mergeCanvasText } from "@/lib/canvas/canvas-text-merge";
 
@@ -290,6 +290,7 @@ export const CanvasResourceMentionTextarea = forwardRef<HTMLTextAreaElement, Pro
         setAutoLinkCursor(match.start + insertText.length);
     };
 
+    const menuAnchor = useRichEditor ? editorRef.current : textareaRef.current;
     const autoLinkSuggestion = !readOnly && autoLinkMatch ? createPortal(
         <button
             ref={autoLinkSuggestionRef}
@@ -305,7 +306,7 @@ export const CanvasResourceMentionTextarea = forwardRef<HTMLTextAreaElement, Pro
             <span className="truncate">引用「{autoLinkMatch.query}」→ @{autoLinkMatch.reference.label}</span>
             <kbd className="shrink-0 rounded border border-current/20 px-1 font-mono text-[var(--fs-micro)]">Tab</kbd>
         </button>,
-        document.body,
+        mentionPortalContainer(menuAnchor),
     ) : null;
 
     const syncEditableValue = () => {
@@ -349,7 +350,6 @@ export const CanvasResourceMentionTextarea = forwardRef<HTMLTextAreaElement, Pro
         ...(style || {}),
         caretColor: style?.color || theme.node.text,
     } as CSSProperties;
-    const menuAnchor = useRichEditor ? editorRef.current : textareaRef.current;
     const menu = !readOnly && mention && availableReferences.length && menuAnchor ? (
         <MentionMenu
             anchor={menuAnchor}

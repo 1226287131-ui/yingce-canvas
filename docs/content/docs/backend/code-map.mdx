@@ -5,7 +5,16 @@ description: 从产品功能快速定位主要代码入口
 
 # 代码功能地图
 
+## 画布图片展示
+
+- `web/src/components/canvas/canvas-node-media-content.tsx` 依据画布 LOD 启动主图加载，本地图片按存储键恢复，资源加载失败后刷新原图授权并进行一次重试。
+- `web/src/services/canvas-image-loader.ts` 共享有界预加载队列；已成功加载且尺寸有效时允许浏览器普通图片显示回退。`web/test/canvas-image-display.test.tsx` 挂载真实组件验证可见性、刷新恢复、重试、解码降级和取消路径。
+
 ## 用户自定义 API
+
+- KK API 自动配置由 `backend/internal/app/channel_model_catalog_kk.go` 匹配公开文档，`channel_model_catalog.go` 在已鉴权模型目录上附加协议和完整能力。匿名文档请求独立设置超时，客户密钥用于网关模型目录请求。
+- 前端入口位于 `web/src/pages/settings/channel-settings-pane.tsx`，`web/src/lib/channel-model-catalog.ts` 合并自动配置并限定 KK 网关。`plugin-packages/kk-api` 声明视频、H3、Seedream 请求与响应，`channel_model_catalog_kk_test.go`、`kk_api_manifest_test.go` 和 `web/test/kk-api-channel-model-catalog.test.ts` 覆盖自动匹配和任务提交。
+- 视频合计限制位于 `model_capability.go`、`model_capability_validate.go` 和前端 `video-validation.ts`，包含 `maxTotalReferences`、`maxTotalVideoDurationSeconds`、`maxCombinedVideoDurationSeconds`，由现有能力 JSON 和任务快照承载。
 
 - 参考素材后缀：`backend/internal/app/resource_access.go` 在 `provider-input` 链接中将授权放入路径、按 MIME 添加文件名，整个 URL 无 query 并以媒体后缀结尾；`provider_media_hydration.go` 负责带归属校验的参考素材解析。`handler/user_data.go` 的公共媒体路径复用原签名校验；`resource_test.go` 和 `handler/resource_signed_path_test.go` 覆盖后缀、水合、匿名 Range、原字节与篡改拒绝，`cmd/server/main.go` 和 `nginx.conf` 对路径凭据脱敏。
 - 渠道批量协议：`web/src/pages/settings/channel-video-pricing.tsx` 复用 `ModelProtocolBrowser`，`web/test/channel-model-protocol-selection.test.tsx` 验证多选、混能力拒绝与配置保留。
@@ -107,6 +116,7 @@ Pi SDK 执行前的参数校验失败由 `agent-runtime/pi/agent-runtime.mjs` �
 | 云端 Agent、助手面板、导演台和全局快捷键控制 | `web/src/components/canvas/canvas-cloud-agent-panel.tsx`、`web/src/pages/canvas/use-canvas-assistant-visibility.ts`、`use-canvas-director.ts`、`use-canvas-keyboard.ts`；画布操作契约在 `web/src/lib/canvas/canvas-operation-contract.ts` |
 | 选择拖拽与连线控制 | `web/src/pages/canvas/use-canvas-selection-controller.ts`、`use-canvas-connection-controller.ts` |
 | 上传、素材插入、媒体工具和短剧编排 | `web/src/pages/canvas/use-canvas-upload.ts`、`use-canvas-timeline-asset-insert.ts`、`use-canvas-media-tools.ts`、`use-canvas-storyboard.ts`、`use-canvas-generation-batches.ts`、`use-canvas-short-drama.ts` |
+| 批量本地文件占位与上传 | `web/src/lib/canvas/canvas-file-upload.ts` 同步预留三列格子、按原比例回填并保留用户移动/尺寸；`use-canvas-upload.ts` 传递鼠标画布落点、一次提交全部占位、四路上传并跳过已删除节点；回归见 `web/test/canvas-batch-upload.test.tsx` |
 | 节点操作、节点编辑和视口导航 | `web/src/pages/canvas/use-canvas-node-operations.ts`、`use-canvas-node-editor.ts`、`use-canvas-viewport-controller.ts` |
 | 小说、画风和角色工作流 | `web/src/pages/canvas/use-canvas-document-workflow.ts` |
 | 派生渲染模型和画布分层 | `web/src/pages/canvas/use-canvas-render-model.ts`、`canvas-project-world-layers.tsx`、`canvas-project-context-menu.tsx`、`canvas-project-status-dialogs.tsx` |
@@ -123,6 +133,7 @@ Pi SDK 执行前的参数校验失败由 `agent-runtime/pi/agent-runtime.mjs` �
 | 批量表参考图绑定 | `web/src/pages/canvas/use-canvas-batch-references.tsx` 协调选择、上传、替换确认和按列重置；`web/src/lib/canvas/canvas-batch-references.ts` 同步列默认、保留单格覆盖，维护稳定行/列句柄并筛除离屏格线绘制；`web/src/pages/canvas/use-canvas-batch-table.ts` 保留 AI 列表和既有列模式的行规则 |
 | 批量任务输入冻结 | `web/src/lib/canvas/canvas-batch-table-state.ts` 准备任务；`canvas-batch-input-snapshot.ts` 保存提示词及最小资源引用快照；`web/src/pages/canvas/use-canvas-generation-batches.ts` 持久化队列与重试，`use-canvas-generation-executor.ts` 以快照构建本次输入，不读取排队期间变更后的源图 |
 | 生成 Composer | `web/src/components/canvas/canvas-node-prompt-panel.tsx`、`canvas-config-composer.tsx` |
+| 提示词素材引用浮层 | `web/src/components/canvas/canvas-resource-mention-textarea.tsx` 与 `canvas-mention-menu.tsx` 共用 `mentionPortalContainer`，将 @ 菜单和智能引用提示挂到所属 Modal 的 wrap 层，避开遮罩及内容裁切；普通编辑器使用 body |
 | 风格中心、用户风格编辑与项目快照 | `web/src/components/canvas/canvas-style-picker-modal.tsx`、`style-profile-editor-modal.tsx`、`style-asset-binding-modal.tsx`、`web/src/lib/canvas/style-profile.ts`、`web/src/services/api/style-profiles.ts` |
 | 分镜脚本节点 | `web/src/components/canvas/canvas-script-node.tsx` |
 | 3D 导演台 | `web/src/components/canvas/director/` |

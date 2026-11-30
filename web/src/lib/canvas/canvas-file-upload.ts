@@ -21,6 +21,47 @@ export function uploadVeilOpacity(percent = 0) {
     return 1 - Math.min(100, Math.max(0, percent)) / 100 * 0.9;
 }
 
+/** Reserve the complete batch before decoding or uploading any file. */
+export function createBatchUploadPlaceholders(files: File[], center: Position): CanvasNodeData[] {
+    const columns = Math.min(3, files.length);
+    if (!columns) return [];
+    const gap = 64;
+    const nodes = files.map((file) => {
+        const type = uploadNodeType(file);
+        if (!type) throw new Error("请选择图片、视频、音频或 TXT / Markdown 文件");
+        const size = type === CanvasNodeType.Image || type === CanvasNodeType.Video
+            ? { width: 720, height: 520 } : NODE_DEFAULT_SIZE[type];
+        return {
+            id: `upload-${crypto.randomUUID()}`, type, title: file.name,
+            width: size.width, height: size.height, position: { x: 0, y: 0 },
+            metadata: { fileUpload: "uploading", bytes: file.size, mimeType: file.type },
+        } satisfies CanvasNodeData;
+    });
+    const columnWidths = Array.from({ length: columns }, (_, column) => Math.max(...nodes.filter((_, index) => index % columns === column).map((node) => node.width)));
+    const rowHeights = Array.from({ length: Math.ceil(nodes.length / columns) }, (_, row) => Math.max(...nodes.slice(row * columns, (row + 1) * columns).map((node) => node.height)));
+    const left = center.x - (columnWidths.reduce((sum, width) => sum + width, 0) + gap * (columns - 1)) / 2;
+    const top = center.y - (rowHeights.reduce((sum, height) => sum + height, 0) + gap * (rowHeights.length - 1)) / 2;
+    return nodes.map((node, index) => {
+        const column = index % columns, row = Math.floor(index / columns);
+        return { ...node, position: {
+            x: left + columnWidths.slice(0, column).reduce((sum, width) => sum + width + gap, 0) + (columnWidths[column] - node.width) / 2,
+            y: top + rowHeights.slice(0, row).reduce((sum, height) => sum + height + gap, 0) + (rowHeights[row] - node.height) / 2,
+        } };
+    });
+}
+
+/** Decode into the reserved cell without moving the batch or overwriting user resizing. */
+export function resolveBatchUploadPlaceholder(current: CanvasNodeData, reserved: CanvasNodeData, decoded: CanvasNodeData): CanvasNodeData {
+    const scale = Math.min(1, reserved.width / decoded.width, reserved.height / decoded.height);
+    const resized = current.width !== reserved.width || current.height !== reserved.height;
+    const width = resized ? current.width : decoded.width * scale;
+    const height = resized ? current.height : decoded.height * scale;
+    return { ...current, width, height,
+        position: { x: current.position.x + (current.width - width) / 2, y: current.position.y + (current.height - height) / 2 },
+        metadata: { ...current.metadata, ...decoded.metadata },
+    };
+}
+
 export async function createFileUploadPlaceholder(id: string, file: File, position: Position) {
     const type = uploadNodeType(file);
     if (!type) throw new Error("请选择图片、视频、音频或 TXT / Markdown 文件");

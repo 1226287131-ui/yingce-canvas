@@ -246,9 +246,15 @@ function containsInfrastructureDetails(value: string) {
 
 function resourceStorageFailureMessage(value: string) {
     if (!value) return "";
+    if (/相同素材正在上传|参考素材正在上传/i.test(value)) return "参考素材正在上传，请稍候重试。";
     if (/\bUserDisable\b/i.test(value)) return "对象存储账号已停用，请检查或更换对象存储配置。";
-    if (/(?:参考(?:图片|媒体)上传失败|OSS 上传失败|对象存储|腾讯云 COS|七牛云)/i.test(value)) {
+    if (/(?:存储配额不足|配额不足|存储空间不足)/i.test(value)) return "存储空间不足，请清理空间或联系管理员扩容后重试。";
+    if (/(?:OSS 上传失败|对象存储|腾讯云 COS|七牛云|\bbucket\b|AccessDenied|SignatureDoesNotMatch|InvalidAccessKeyId|NoSuchBucket|XMinio)/i.test(value)) {
         return "参考素材上传到对象存储失败，请检查对象存储配置后重试。";
+    }
+    if (/(?:参考图片|参考媒体)上传失败/i.test(value)) {
+        if (isNetworkFailure(value)) return "上传参考素材时网络异常，请稍后重试。";
+        return "参考素材保存失败，请检查网络、上传权限和存储空间后重试。";
     }
     return "";
 }

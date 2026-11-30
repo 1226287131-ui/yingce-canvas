@@ -39,6 +39,32 @@ async function uploadFailure(result: AdapterResult | Error) {
 }
 
 describe("资源直传失败分类", () => {
+    test("同一素材的并发直传复用一个请求", async () => {
+        const adapter = apiClient.defaults.adapter;
+        let calls = 0;
+        let release!: () => void;
+        const gate = new Promise<void>((resolve) => {
+            release = resolve;
+        });
+        try {
+            apiClient.defaults.adapter = async (config) => {
+                calls += 1;
+                await gate;
+                return { config, status: 200, statusText: "OK", headers: {}, data: { code: 0, data: { resource: { id: "deduped-upload" } } } };
+            };
+            const first = uploadResourceFile(new Blob(["x"], { type: "image/png" }), "image", { fileName: "x.png", idempotencyKey: "image:scope:one" });
+            const second = uploadResourceFile(new Blob(["x"], { type: "image/png" }), "image", { fileName: "x.png", idempotencyKey: "image:scope:one" });
+            await Promise.resolve();
+            expect(calls).toBe(1);
+            release();
+            const [left, right] = await Promise.all([first, second]);
+            expect(left.id).toBe("deduped-upload");
+            expect(right).toBe(left);
+        } finally {
+            apiClient.defaults.adapter = adapter;
+        }
+    });
+
     test("鉴权、越权与体积超限属于重试不会自愈的永久失败", async () => {
         for (const status of [400, 401, 403, 404, 413, 415]) {
             const error = await uploadFailure({ status, body: { code: status, data: null, msg: "" } });

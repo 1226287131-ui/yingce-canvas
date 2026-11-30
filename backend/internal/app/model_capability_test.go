@@ -24,6 +24,29 @@ func TestValidateImageTaskRejectsOversizedGrokPromptByUTF8Bytes(t *testing.T) {
 	}
 }
 
+func TestDefaultTextCapabilityUsesZeroForUnlimitedReferenceImages(t *testing.T) {
+	config := DefaultModelCapabilityConfigForModel("openai-chat", "vision-model")
+	if config == nil || config.Text == nil {
+		t.Fatal("default text capability = nil")
+	}
+	if config.Text.References.MaxImages != 0 {
+		t.Fatalf("default maxImages = %d, want 0 (unlimited)", config.Text.References.MaxImages)
+	}
+	if err := validateTextCapabilityConfig(config.Text); err != nil {
+		t.Fatalf("zero maxImages should be valid and mean unlimited: %v", err)
+	}
+	spec, err := CapabilitySpecFromModelCapabilityConfig(config, "text")
+	if err != nil {
+		t.Fatalf("CapabilitySpecFromModelCapabilityConfig() error = %v", err)
+	}
+	if input := spec.Inputs["image"]; !input.Unlimited {
+		t.Fatalf("default text image constraint = %#v, want unlimited", input)
+	}
+	if match := MatchCapability(spec, ModelRequestIntent{Capability: "text", Inputs: map[string]int{"image": 101}}); !match.Matched {
+		t.Fatalf("default text capability rejected 101 image inputs: %#v", match)
+	}
+}
+
 func TestValidateImageTaskDoesNotApplyQualityPromptLimitToGrokLite(t *testing.T) {
 	prompt := strings.Repeat("中", 4001)
 	input := canvasGenerationInput{

@@ -102,6 +102,10 @@ export class ResourceUploadError extends Error {
 
 const resourceCache = new Map<string, RemoteResource>();
 const resourceRequests = new Map<string, Promise<RemoteResource>>();
+// 生成前可能会同时准备同一个本地素材（例如图片节点和遮罩、批量 Agent
+// 引用）。复用同一个幂等 key 时，浏览器端也必须合并 in-flight 请求，否则
+// 服务端会把第二个并发请求判定为“相同素材正在上传”。
+const resourceUploadRequests = new Map<string, Promise<RemoteResource>>();
 const missingResourceIds = new Set<string>();
 export type ResourceAccessPurpose = "display" | "copy" | "download" | "browser-process" | "provider-input";
 export type ResourceAccessVariant = "original" | "playback" | "thumbnail";
@@ -211,6 +215,7 @@ export function clearResourceAccessCache() {
     accessRequests.clear();
     resourceCache.clear();
     resourceRequests.clear();
+    resourceUploadRequests.clear();
     missingResourceIds.clear();
 }
 
@@ -254,7 +259,22 @@ export function isResourceUrl(url?: string) {
 const CHUNK_UPLOAD_THRESHOLD = 50 << 20;
 const CHUNK_UPLOAD_RETRIES = 2;
 
-export async function uploadResourceFile(file: Blob, kind: "image" | "video" | "audio" | "file", meta?: ResourceUploadMeta, onProgress?: (uploadedBytes: number, totalBytes: number) => void): Promise<RemoteResource> {
+export function uploadResourceFile(file: Blob, kind: "image" | "video" | "audio" | "file", meta?: ResourceUploadMeta, onProgress?: (uploadedBytes: number, totalBytes: number) => void): Promise<RemoteResource> {
+    const idempotencyKey = meta?.idempotencyKey?.trim();
+    const requestKey = idempotencyKey ? `${getActiveUserScope()}:${kind}:${idempotencyKey}` : "";
+    if (requestKey) {
+        const pending = resourceUploadRequests.get(requestKey);
+        if (pending) return pending;
+    }
+    let task: Promise<RemoteResource>;
+    task = uploadResourceFileOnce(file, kind, meta, onProgress).finally(() => {
+        if (requestKey && resourceUploadRequests.get(requestKey) === task) resourceUploadRequests.delete(requestKey);
+    });
+    if (requestKey) resourceUploadRequests.set(requestKey, task);
+    return task;
+}
+
+async function uploadResourceFileOnce(file: Blob, kind: "image" | "video" | "audio" | "file", meta?: ResourceUploadMeta, onProgress?: (uploadedBytes: number, totalBytes: number) => void): Promise<RemoteResource> {
     const name = meta?.fileName || (file instanceof File ? file.name : `${kind}.${extensionFromMime(file.type, kind)}`);
     // 分片与 multipart 两条路径的失败都要归一成 ResourceUploadError，
     // 否则调用方只能靠文案猜测该重试还是该报错。

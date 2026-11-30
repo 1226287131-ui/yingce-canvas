@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { ModelEditorModal } from "@/components/model-editor-modal";
 import { ChannelHeadersEditor, validateChannelHeaders } from "@/components/channel-headers-editor";
 import { WorkspaceState } from "@/components/layout/workspace-state";
-import { mergeFetchedChannelModelCosts } from "@/lib/channel-model-catalog";
+import { isKKAPIBaseURL, KK_API_BASE_URL, mergeFetchedChannelModelCosts } from "@/lib/channel-model-catalog";
 import { fetchChannelModels } from "@/services/api/image";
 import {
     createModelChannel,
@@ -19,7 +19,7 @@ import {
 import { ChannelModelSettings } from "./channel-video-pricing";
 import { Select } from "@/components/ui/base/select";
 
-type UserChannelConnection = "openai" | "gemini";
+type UserChannelConnection = "openai" | "gemini" | "kk-api";
 type ChannelSettingsPaneProps = {
     onOpenModels: () => void;
     onOpenRunningHub?: () => void;
@@ -53,9 +53,9 @@ export function ChannelSettingsPane({ onOpenModels, onOpenRunningHub }: ChannelS
     };
 
     const updateChannelConnection = (channel: ModelChannel, connection: UserChannelConnection) => {
-        const apiFormat = connection;
-        const defaultBaseUrl = defaultBaseUrlForApiFormat(apiFormat);
-        const baseUrl = isKnownDefaultBaseUrl(channel.baseUrl) ? defaultBaseUrl : channel.baseUrl;
+        const apiFormat = connection === "gemini" ? "gemini" : "openai";
+        const defaultBaseUrl = connection === "kk-api" ? KK_API_BASE_URL : defaultBaseUrlForApiFormat(apiFormat);
+        const baseUrl = connection === "kk-api" || isKnownDefaultBaseUrl(channel.baseUrl) ? defaultBaseUrl : channel.baseUrl;
         // 渠道只负责连接类型；具体模型能力和请求协议由下方共享能力卡片维护。
         updateChannel(channel.id, { apiFormat, interfaceType: undefined, baseUrl });
     };
@@ -109,7 +109,15 @@ export function ChannelSettingsPane({ onOpenModels, onOpenRunningHub }: ChannelS
                 latestConfig.channels.map((item) => (item.id === channel.id ? { ...item, models: result.models, modelCosts: mergeFetchedChannelModelCosts(item, result.catalog) } : item)),
                 latestConfig,
             );
-            message.success(`${latestChannel.name || "当前渠道"}模型列表已更新`);
+            const configured = result.catalog.filter((item) => item.configurationSource === "kk-api").length;
+            const pending = result.catalog.filter((item) => item.configurationNotice).length;
+            if (isKKAPIBaseURL(latestChannel.baseUrl)) {
+                const summary = `已拉取 ${result.models.length} 个模型，自动配置 ${configured} 个`;
+                if (pending) message.warning(`${summary}，${pending} 个模型需在“配置使用”中设置`);
+                else message.success(summary);
+            } else {
+                message.success(`${latestChannel.name || "当前渠道"}模型列表已更新`);
+            }
         } catch (error) {
             message.error(channelModelFetchErrorMessage(error));
         } finally {
@@ -159,6 +167,10 @@ export function ChannelSettingsPane({ onOpenModels, onOpenRunningHub }: ChannelS
                 message.success(`已更新 ${successful.length} 个渠道的模型`);
             }
             const warnings = [
+                ...successful.flatMap((item) => {
+                    const pending = item.result.catalog.filter((model) => model.configurationNotice).length;
+                    return pending ? [`${item.channel.name || "未命名渠道"}有 ${pending} 个模型需在“配置使用”中设置`] : [];
+                }),
                 ...failed.map((item) => `${item.channel.name || "未命名渠道"}：${item.error || "未返回模型"}`),
                 ...stale.map((item) => `${item.channel.name || "未命名渠道"}：连接配置已改变，已忽略旧结果`),
                 ...skipped.map((channel) => `${channel.name || "未命名渠道"}：${channelConnectionError(channel)}`),
@@ -245,7 +257,7 @@ export function ChannelSettingsPane({ onOpenModels, onOpenRunningHub }: ChannelS
                                                 </div>
                                                 <div className="model-editor-connection-fields grid gap-3 sm:grid-cols-2">
                                                     <Form.Item label="渠道名称" htmlFor={`channel-${channel.id}-name`} className="mb-0 sm:col-span-1"><Input id={`channel-${channel.id}-name`} value={channel.name} placeholder="例如：我的 NewAPI" onChange={(event) => updateChannel(channel.id, { name: event.target.value })} onBlur={(event) => updateChannel(channel.id, { name: event.target.value.trim() || "未命名渠道" })} /></Form.Item>
-                                                    <Form.Item label="目录连接类型" className="mb-0 sm:col-span-1" extra="仅影响模型目录拉取。"><Segmented<UserChannelConnection> block value={channelConnectionMode(channel)} options={[{ label: "OpenAI", value: "openai" }, { label: "Gemini", value: "gemini" }]} onChange={(value) => updateChannelConnection(channel, value)} /></Form.Item>
+                                                    <Form.Item label="目录连接类型" className="mb-0 sm:col-span-1" extra={isKKAPIBaseURL(channel.baseUrl) ? "填写 API Key 后拉取模型，将同步 KK 文档中的协议和能力。" : "用于模型目录拉取。"}><Segmented<UserChannelConnection> block value={channelConnectionMode(channel)} options={[{ label: "KK API", value: "kk-api" }, { label: "OpenAI", value: "openai" }, { label: "Gemini", value: "gemini" }]} onChange={(value) => updateChannelConnection(channel, value)} /></Form.Item>
                                                     <Form.Item label="Base URL" htmlFor={`channel-${channel.id}-base-url`} className="mb-0 sm:col-span-1"><Input id={`channel-${channel.id}-base-url`} inputMode="url" value={channel.baseUrl} placeholder="填写云端渠道 Base URL" onChange={(event) => updateChannel(channel.id, { baseUrl: event.target.value })} onBlur={(event) => updateChannel(channel.id, { baseUrl: event.target.value.trim().replace(/\/+$/u, "") })} /></Form.Item>
                                                     <Form.Item label={requiresSecretKey(channel) ? "Access Key" : "API Key（可选）"} htmlFor={`channel-${channel.id}-api-key`} className="mb-0 sm:col-span-1"><Input.Password id={`channel-${channel.id}-api-key`} autoComplete="new-password" value={channel.apiKey} placeholder={requiresSecretKey(channel) ? "填写 Access Key" : "填写 API Key，或使用自定义请求头鉴权"} onChange={(event) => updateChannel(channel.id, { apiKey: event.target.value })} onBlur={(event) => updateChannel(channel.id, { apiKey: event.target.value.trim() })} /></Form.Item>
                                                     <Form.Item label="Secret Key（可选）" htmlFor={`channel-${channel.id}-secret-key`} className="mb-0 sm:col-span-1" extra="即梦等 AK/SK 协议需要；其他协议留空。"><Input.Password id={`channel-${channel.id}-secret-key`} autoComplete="new-password" value={channel.secretKey || ""} placeholder="填写 Secret Key" onChange={(event) => updateChannel(channel.id, { secretKey: event.target.value })} onBlur={(event) => updateChannel(channel.id, { secretKey: event.target.value.trim() })} /></Form.Item>
@@ -255,7 +267,7 @@ export function ChannelSettingsPane({ onOpenModels, onOpenRunningHub }: ChannelS
                                             <section className="model-editor-section">
                                                 <div>
                                                     <h2>模型与能力</h2>
-                                                    <p className="mt-1 text-xs text-foreground/50">维护渠道模型，并在单个模型中配置调用协议、能力和定价。</p>
+                                                    <p className="mt-1 text-xs text-foreground/50">{isKKAPIBaseURL(channel.baseUrl) ? "已收录模型在拉取时自动配置。文档尚未收录的模型可在配置使用中设置。" : "维护渠道模型，并在单个模型中配置调用协议、能力和定价。"}</p>
                                                 </div>
                                                 <Form.Item label="模型列表" htmlFor={`channel-${channel.id}-models`} className="mb-0"><Select id={`channel-${channel.id}-models`} mode="tags" showSearch allowClear maxTagCount="responsive" tokenSeparators={[",", "\n"]} placeholder="输入模型名，或点击拉取模型" value={channel.models} onChange={(models) => updateChannel(channel.id, { models: uniqueModels(models) })} /></Form.Item>
                                                 <ChannelModelSettings channel={channel} onChange={(modelCosts) => updateChannel(channel.id, { modelCosts })} />
@@ -340,6 +352,7 @@ function channelModelFetchErrorMessage(error: unknown) {
 }
 
 function channelConnectionMode(channel: ModelChannel): UserChannelConnection {
+    if (channel.apiFormat !== "gemini" && isKKAPIBaseURL(channel.baseUrl)) return "kk-api";
     return channel.apiFormat === "gemini" ? "gemini" : "openai";
 }
 
@@ -362,13 +375,14 @@ function channelConnectionSignature(channel: ModelChannel) {
 }
 
 function channelProtocolLabel(channel: ModelChannel) {
+    if (channelConnectionMode(channel) === "kk-api") return "KK API 自动配置";
     return channelConnectionMode(channel) === "gemini" ? "Gemini 原生" : "OpenAI 兼容";
 }
 
 function isKnownDefaultBaseUrl(value: string) {
     const normalized = value.trim().replace(/\/+$/, "");
     if (!normalized) return true;
-    return [defaultBaseUrlForApiFormat("openai"), defaultBaseUrlForApiFormat("gemini")].some((candidate) => candidate.replace(/\/+$/, "") === normalized);
+    return [KK_API_BASE_URL, defaultBaseUrlForApiFormat("openai"), defaultBaseUrlForApiFormat("gemini")].some((candidate) => candidate.replace(/\/+$/, "") === normalized) || isKKAPIBaseURL(value);
 }
 
 function requiresSecretKey(channel: ModelChannel) {

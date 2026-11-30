@@ -4,7 +4,7 @@ import { Callout } from "@/pages/admin/ui/controls";
 import { RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 
-import type { CapabilityImageSize, CapabilitySpec, OptionConstraint } from "@/services/api/logical-models";
+import type { CapabilityImageSize, CapabilitySpec, InputConstraint, OptionConstraint } from "@/services/api/logical-models";
 import type { ChannelModel } from "@/services/api/wallet";
 import { STANDARD_IMAGE_SIZE_VALUES } from "@/lib/model-capabilities";
 import { imageSizePresets } from "@/lib/image-size-presets";
@@ -93,7 +93,9 @@ export function capabilitySpecFromChannelModel(item?: ChannelModel): CapabilityS
             version: 1,
             capability,
             inputs: compactInputs({
-                image: { min: 0, max: text.references.maxImages },
+                image: text.references.maxImages === 0
+                    ? { min: 0, max: 0, unlimited: true }
+                    : { min: 0, max: text.references.maxImages },
                 video: { min: 0, max: text.references.maxVideos },
             }),
             options: {},
@@ -324,7 +326,7 @@ export function CapabilityScopeEditor({ capability, sourceSpecs, value, onChange
                                     <div className="col-span-12 sm:col-span-5">
                                         <div className="text-sm font-medium">{definition.label}</div>
                                         <div className="text-xs text-foreground/45">
-                                            线路支持 {limit.min}-{limit.max} {definition.unit}
+                                            线路支持 {limit.min}-{limit.unlimited ? "不限" : limit.max} {definition.unit}
                                         </div>
                                     </div>
                                     <div className="col-span-12 sm:col-span-1">
@@ -336,20 +338,22 @@ export function CapabilityScopeEditor({ capability, sourceSpecs, value, onChange
                                             unit={definition.unit}
                                             value={selected?.min}
                                             min={limit.min}
-                                            max={selected?.max ?? limit.max}
+                                            max={selected?.unlimited || limit.unlimited ? undefined : selected?.max ?? limit.max}
                                             disabled={!selected}
-                                            onChange={(next) => updateInput(current, definition.name, { min: next ?? limit.min, max: selected?.max ?? limit.max }, update)}
+                                            onChange={(next) => updateInput(current, definition.name, { min: next ?? limit.min, max: selected?.max ?? limit.max, ...(selected?.unlimited ? { unlimited: true } : {}) }, update)}
                                         />
                                     </div>
                                     <div className="col-span-6 sm:col-span-3">
                                         <NumberInput
                                             label="最多"
                                             unit={definition.unit}
-                                            value={selected?.max}
+                                            value={selected?.unlimited ? undefined : selected?.max}
                                             min={selected?.min ?? limit.min}
-                                            max={limit.max}
+                                            max={limit.unlimited ? undefined : limit.max}
                                             disabled={!selected}
-                                            onChange={(next) => updateInput(current, definition.name, { min: selected?.min ?? limit.min, max: next ?? limit.max }, update)}
+                                            onChange={(next) => updateInput(current, definition.name, next == null && limit.unlimited
+                                                ? { min: selected?.min ?? limit.min, max: 0, unlimited: true }
+                                                : { min: selected?.min ?? limit.min, max: next ?? limit.max }, update)}
                                         />
                                     </div>
                                 </div>
@@ -448,7 +452,7 @@ export function CapabilityRequestEditor({
                                     unit={definition.unit}
                                     value={inputs[definition.name] ?? constraint.min}
                                     min={constraint.min}
-                                    max={constraint.max}
+                                    max={constraint.unlimited ? undefined : constraint.max}
                                     onChange={(next) => onInputsChange({ ...inputs, [definition.name]: next ?? constraint.min })}
                                 />
                             );
@@ -497,7 +501,7 @@ export function CapabilitySummary({ spec }: { spec: CapabilitySpec }) {
         if (input) {
             const minimum = Number.isFinite(input.min) ? input.min : 0;
             const maximum = Number.isFinite(input.max) ? input.max : minimum;
-            labels.push(`${definition.label} ${minimum}-${maximum}${definition.unit}`);
+            labels.push(`${definition.label} ${minimum}-${input.unlimited ? "不限" : maximum}${definition.unit}`);
         }
     }
     for (const definition of definitionsFor(spec.capability, [spec])) {
@@ -633,7 +637,7 @@ function NumberInput({ label, unit, value, min, max, disabled, onChange }: { lab
     );
 }
 
-function updateInput(current: CapabilitySpec, name: string, constraint: { min: number; max: number } | undefined, update: (patch: Partial<CapabilitySpec>) => void) {
+function updateInput(current: CapabilitySpec, name: string, constraint: InputConstraint | undefined, update: (patch: Partial<CapabilitySpec>) => void) {
     const inputs = { ...(current.inputs || {}) };
     if (constraint) inputs[name] = constraint;
     else delete inputs[name];
@@ -647,8 +651,8 @@ function updateOption(current: CapabilitySpec, name: string, constraint: OptionC
     update({ options });
 }
 
-function compactInputs(values: Record<string, { min: number; max: number }>) {
-    return Object.fromEntries(Object.entries(values).filter(([, constraint]) => constraint.max > 0 || constraint.min > 0));
+function compactInputs(values: Record<string, InputConstraint>) {
+    return Object.fromEntries(Object.entries(values).filter(([, constraint]) => constraint.unlimited || constraint.max > 0 || constraint.min > 0));
 }
 
 function compactOptions(values: Record<string, OptionConstraint | undefined>) {
@@ -660,15 +664,20 @@ function uniqueScalars(values: unknown[]) {
     return Array.from(byKey.values());
 }
 
-function widestCoveredInputRange(constraints: Array<{ min: number; max: number }>) {
-    const sorted = [...constraints].sort((left, right) => left.min - right.min || left.max - right.max);
-    const merged: Array<{ min: number; max: number }> = [];
+function widestCoveredInputRange(constraints: InputConstraint[]): InputConstraint {
+    const sorted = [...constraints].sort((left, right) => left.min - right.min || Number(left.unlimited) - Number(right.unlimited) || left.max - right.max);
+    const merged: InputConstraint[] = [];
     for (const constraint of sorted) {
         const previous = merged.at(-1);
-        if (previous && constraint.min <= previous.max + 1) previous.max = Math.max(previous.max, constraint.max);
-        else merged.push({ ...constraint });
+        if (previous?.unlimited) continue;
+        if (previous && constraint.min <= previous.max + 1) {
+            previous.max = Math.max(previous.max, constraint.max);
+            previous.unlimited = Boolean(constraint.unlimited);
+        } else merged.push({ ...constraint });
     }
     return merged.reduce((best, current) => {
+        if (current.unlimited) return current;
+        if (best.unlimited) return best;
         const bestSize = best.max - best.min;
         const currentSize = current.max - current.min;
         return currentSize > bestSize || (currentSize === bestSize && current.min < best.min) ? current : best;
@@ -742,13 +751,22 @@ function constraintIncludes(constraint: OptionConstraint, value: unknown) {
     return approximatelyInteger((value - constraint.min) / constraint.step);
 }
 
-function inputConstraintCovered(candidate: { min: number; max: number }, name: string, sourceSpecs: CapabilitySpec[]) {
+function inputConstraintCovered(candidate: InputConstraint, name: string, sourceSpecs: CapabilitySpec[]) {
+    if (candidate.unlimited) {
+        return sourceSpecs.some((spec) => {
+            const constraint = spec.inputs?.[name];
+            return Boolean(constraint?.unlimited && constraint.min <= candidate.min);
+        });
+    }
     let next = candidate.min;
     while (next <= candidate.max) {
         let coveredUntil = next - 1;
         for (const spec of sourceSpecs) {
             const constraint = spec.inputs?.[name] || { min: 0, max: 0 };
-            if (constraint.min <= next && constraint.max >= next && constraint.max > coveredUntil) coveredUntil = constraint.max;
+            if (constraint.min <= next && (constraint.unlimited || constraint.max >= next)) {
+                if (constraint.unlimited) coveredUntil = candidate.max;
+                else if (constraint.max > coveredUntil) coveredUntil = constraint.max;
+            }
         }
         if (coveredUntil < next) return false;
         next = coveredUntil + 1;

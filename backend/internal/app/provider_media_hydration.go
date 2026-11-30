@@ -26,7 +26,7 @@ func (s *Service) hydrateGenerationMedia(userID string, input *canvasGenerationI
 			mediaPolicy = providerMediaHydrationPolicy{imageOnly: true}
 			if input.Config.CapabilityConfig != nil && input.Config.CapabilityConfig.Text != nil {
 				limits := input.Config.CapabilityConfig.Text.References
-				if len(group) > limits.MaxImages {
+				if textReferenceImageLimitExceeded(limits.MaxImages, len(group)) {
 					return errors.New("参考图片数量超过当前模型限制")
 				}
 				mediaPolicy.maxBytes = limits.MaxImageBytes

@@ -53,6 +53,15 @@ func validateProductSpecWithinRoutes(product CapabilitySpec, routeSpecs []Capabi
 }
 
 func inputConstraintCovered(candidate InputConstraint, name string, routeSpecs []CapabilitySpec) bool {
+	if candidate.Unlimited {
+		for _, routeSpec := range routeSpecs {
+			constraint, exists := routeSpec.Inputs[name]
+			if exists && constraint.Unlimited && constraint.Min <= candidate.Min {
+				return true
+			}
+		}
+		return false
+	}
 	next := candidate.Min
 	for next <= candidate.Max {
 		coveredUntil := next - 1
@@ -61,8 +70,12 @@ func inputConstraintCovered(candidate InputConstraint, name string, routeSpecs [
 			if !exists {
 				constraint = InputConstraint{Min: 0, Max: 0}
 			}
-			if constraint.Min <= next && constraint.Max >= next && constraint.Max > coveredUntil {
-				coveredUntil = constraint.Max
+			if constraint.Min <= next && (constraint.Unlimited || constraint.Max >= next) {
+				if constraint.Unlimited {
+					coveredUntil = candidate.Max
+				} else if constraint.Max > coveredUntil {
+					coveredUntil = constraint.Max
+				}
 			}
 		}
 		if coveredUntil < next {

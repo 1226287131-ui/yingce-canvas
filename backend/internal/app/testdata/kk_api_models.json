@@ -1,0 +1,1312 @@
+{
+  "success": true,
+  "schema_version": "1.0",
+  "data": [
+    {
+      "model_name": "MiniMax-H3",
+      "display_name": "",
+      "description": "支持 768P、1080P、2K、4K；最多支持 9 张参考图、3 个参考视频、3 个参考音频。",
+      "billing_description": "截图计价：按视频分辨率定价。",
+      "notes": "初始资料来自原站文档。尚未逐模型确认的字段保留为空，发布前请核对上游能力。",
+      "sort_order": 10,
+      "supported_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "21:9"
+      ],
+      "default_ratio": null,
+      "ratio_field": "aspect_ratio",
+      "supported_resolutions": [
+        "768p",
+        "1080p",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 4,
+        "max_seconds": 15,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 9
+        },
+        "videos": {
+          "min": null,
+          "max": 3
+        },
+        "audios": {
+          "min": null,
+          "max": 3
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T05:44:47.491677+00:00"
+    },
+    {
+      "model_name": "muse（按秒计费）",
+      "display_name": "",
+      "description": "720p 视频生成，仅支持 10、20、30、40 秒，最多 4 张参考图。",
+      "billing_description": "截图计价：按秒计费。",
+      "notes": "生成时长仅支持 10、20、30、40 秒。\n参考图片、视频和音频合计最多 4 个。\n视频参考的素材数量上限为 0。\n音频参考的素材数量上限为 0。\n能力资料核对于 2026-11-27。",
+      "sort_order": 20,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 10,
+        "max_seconds": 40,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 4
+        },
+        "videos": {
+          "min": null,
+          "max": 0
+        },
+        "audios": {
+          "min": null,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": false
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.104018+00:00"
+    },
+    {
+      "model_name": "video-v2",
+      "display_name": "",
+      "description": "720p 视频生成，支持 4–15 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。",
+      "billing_description": "截图计价：按条计费。",
+      "notes": "生成时长支持 4–15 秒。\n参考图片、视频和音频合计最多 15 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
+      "sort_order": 30,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 4,
+        "max_seconds": 15,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 9
+        },
+        "videos": {
+          "min": null,
+          "max": 3
+        },
+        "audios": {
+          "min": null,
+          "max": 3
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.019552+00:00"
+    },
+    {
+      "model_name": "video-v2-特价版",
+      "display_name": "",
+      "description": "720p 视频生成，支持 2–15 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。",
+      "billing_description": "截图计价：按条计费。",
+      "notes": "生成时长支持 2–15 秒。\n参考图片、视频和音频合计最多 15 个。\n时长以 1 秒为步长。\n支持人脸参考。\n上游结构化时长字段为 2–20 秒，文字描述为 2–15 秒。本页暂按两处资料共同确认的 2–15 秒列出，16–20 秒待上游确认。\n能力资料核对于 2026-11-27。",
+      "sort_order": 70,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 2,
+        "max_seconds": 15,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 9
+        },
+        "videos": {
+          "min": null,
+          "max": 3
+        },
+        "audios": {
+          "min": null,
+          "max": 3
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-27T06:41:08.786550+00:00"
+    },
+    {
+      "model_name": "video-v2-fast",
+      "display_name": "",
+      "description": "720p 视频生成，支持 4–15 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。",
+      "billing_description": "截图计价：按条计费。",
+      "notes": "生成时长支持 4–15 秒。\n参考图片、视频和音频合计最多 15 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
+      "sort_order": 80,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 4,
+        "max_seconds": 15,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 9
+        },
+        "videos": {
+          "min": null,
+          "max": 3
+        },
+        "audios": {
+          "min": null,
+          "max": 3
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.037341+00:00"
+    },
+    {
+      "model_name": "video-v3",
+      "display_name": "",
+      "description": "720p 视频生成，支持 5–30 秒，最多 30 张参考图、10 段参考视频、10 个参考音频。",
+      "billing_description": "截图计价：按秒计费。",
+      "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 50 个。\n时长以 1 秒为步长。\n支持人脸参考。\n提示词最多 15000 字符。\n能力资料核对于 2026-11-27。",
+      "sort_order": 90,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 5,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 30
+        },
+        "videos": {
+          "min": null,
+          "max": 10
+        },
+        "audios": {
+          "min": null,
+          "max": 10
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": "参考视频产生额外的计费时长，每 1 秒参考视频按 1 秒生成时长累计，多段参考视频按时长总和计算。具体费用以本站计费配置为准。"
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.029400+00:00"
+    },
+    {
+      "model_name": "video-v3-480p",
+      "display_name": "",
+      "description": "480p 视频生成，支持 5–30 秒，最多 30 张参考图、10 段参考视频、10 个参考音频。",
+      "billing_description": "截图计价：按秒计费。",
+      "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 50 个。\n时长以 1 秒为步长。\n支持人脸参考。\n提示词最多 15000 字符。\n能力资料核对于 2026-11-27。",
+      "sort_order": 100,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "480p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 5,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 30
+        },
+        "videos": {
+          "min": null,
+          "max": 10
+        },
+        "audios": {
+          "min": null,
+          "max": 10
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": "参考视频产生额外的计费时长，每 1 秒参考视频按 1 秒生成时长累计，多段参考视频按时长总和计算。具体费用以本站计费配置为准。"
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.044251+00:00"
+    },
+    {
+      "model_name": "video-v3-720P（按条计费）",
+      "display_name": "",
+      "description": "720p 视频生成，支持 5–30 秒，最多 30 张参考图、10 段参考视频、10 个参考音频。",
+      "billing_description": "截图计价：按条计费。",
+      "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 30 个。\n时长以 1 秒为步长。\n提示词最多 15000 字符。\n支持人脸参考。\n能力资料核对于 2026-11-27。",
+      "sort_order": 110,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 5,
+        "max_seconds": 30,
+        "default_seconds": 5
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 30
+        },
+        "videos": {
+          "min": null,
+          "max": 10
+        },
+        "audios": {
+          "min": null,
+          "max": 10
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": 15,
+        "max_combined_seconds": null,
+        "sum_reference_durations": true,
+        "notes": "所有参考视频时长合计最多 15 秒。"
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.067880+00:00"
+    },
+    {
+      "model_name": "video-v3-特价版",
+      "display_name": "",
+      "description": "720p 视频生成，支持 4–30 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。480p 生成，经火山高清处理输出 720p。",
+      "billing_description": "截图计价：按条计费。",
+      "notes": "生成时长支持 4–30 秒整数时长。\n480p 生成，经火山高清处理输出 720p。\n参考图片、视频和音频合计最多 15 个。\n能力资料核对于 2026-11-27。",
+      "sort_order": 120,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 4,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 9
+        },
+        "videos": {
+          "min": null,
+          "max": 3
+        },
+        "audios": {
+          "min": null,
+          "max": 3
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-27T07:31:38.125524+00:00"
+    },
+    {
+      "model_name": "wan-3-480",
+      "display_name": "",
+      "description": "480p 视频生成，支持 5–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
+      "billing_description": "截图计价：按秒计费。",
+      "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
+      "sort_order": 150,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "480p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 5,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": null,
+          "max": 10
+        },
+        "videos": {
+          "min": null,
+          "max": 5
+        },
+        "audios": {
+          "min": null,
+          "max": 5
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.111405+00:00"
+    },
+    {
+      "model_name": "muse（按条计费）",
+      "display_name": "",
+      "description": "视频生成，固定 10 秒，最多 10 张参考图、10 段参考视频、10 个参考音频。",
+      "billing_description": "按条计费。",
+      "notes": "生成时长固定 10 秒。\n参考图片、视频和音频合计最多 10 个。\n上游能力资料未列出支持的分辨率，分辨率待确认。\n能力资料核对于 2026-11-27。",
+      "sort_order": 160,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 10,
+        "max_seconds": 10,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 10
+        },
+        "audios": {
+          "min": 0,
+          "max": 10
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-28T05:32:49.320227+00:00"
+    },
+    {
+      "model_name": "wan3-720",
+      "display_name": "",
+      "description": "720p 视频生成，支持 5–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
+      "billing_description": "按秒计费。",
+      "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
+      "sort_order": 170,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 5,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 5
+        },
+        "audios": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.130671+00:00"
+    },
+    {
+      "model_name": "wan3.0-480（按条计费）",
+      "display_name": "",
+      "description": "480p 视频生成，支持 2–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
+      "billing_description": "按条计费。",
+      "notes": "生成时长支持 2–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n提示词最多 5000 字。\n能力资料核对于 2026-11-27。",
+      "sort_order": 180,
+      "supported_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "480p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 2,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 5
+        },
+        "audios": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.138587+00:00"
+    },
+    {
+      "model_name": "wan3.0-720（按条计费）",
+      "display_name": "",
+      "description": "720p 视频生成，支持 2–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
+      "billing_description": "按条计费。",
+      "notes": "生成时长支持 2–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n提示词最多 20000 字。\n能力资料核对于 2026-11-27。",
+      "sort_order": 190,
+      "supported_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 2,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 5
+        },
+        "audios": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-26T16:52:02.148399+00:00"
+    },
+    {
+      "model_name": "vidu-720",
+      "display_name": "",
+      "description": "720p 图生视频，支持 2–16 秒，需至少 1 张参考图，最多 10 张参考图和 3 个参考音频。",
+      "billing_description": "按条计费。",
+      "notes": "生成时长支持 2–16 秒。\n参考图片、视频和音频合计最多 13 个。\n时长以 1 秒为步长。\n视频参考的素材数量上限为 0。\n至少上传 1 张参考图片。\n首尾帧模式不支持。\n能力资料核对于 2026-11-27。",
+      "sort_order": 200,
+      "supported_ratios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "3:4",
+        "4:3",
+        "21:9"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "720p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 2,
+        "max_seconds": 16,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 1,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "modes": {
+        "text_to_video": false,
+        "image_reference": true,
+        "video_reference": false
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-27T06:41:08.805142+00:00"
+    },
+    {
+      "model_name": "MAGI2-1080",
+      "display_name": "",
+      "description": "1080p 视频生成，支持 5–30 秒，最多 10 张参考图、3 段参考视频、3 个参考音频。",
+      "billing_description": "按条计费",
+      "notes": "固定 1080p。\n生成时长支持 5–30 秒整数时长。\n参考图片、视频和音频合计最多 16 个。\n提示词最多 20000 字。\n能力资料核对于 2026-11-28。",
+      "sort_order": 210,
+      "supported_ratios": [
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "1:1",
+        "21:9"
+      ],
+      "default_ratio": null,
+      "ratio_field": "ratio",
+      "supported_resolutions": [
+        "1080p"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": 5,
+        "max_seconds": 30,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 3
+        },
+        "audios": {
+          "min": 0,
+          "max": 3
+        }
+      },
+      "modes": {
+        "text_to_video": true,
+        "image_reference": true,
+        "video_reference": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-28T06:40:52.357045+00:00"
+    },
+    {
+      "model_name": "Seedream 5.0 Pro",
+      "display_name": "Seedream 5.0 Pro",
+      "description": "Seedream 图片生成，提供 1K 官方尺寸与 2K 实测尺寸，支持 8 种常用比例。",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "notes": "2K 尺寸于 2026-11-29 使用 https://api.kkone.vip 的 Seedream 5.5 实测，逐项下载返回图片核对实际宽高。两个型号共用该尺寸映射，tested_model 记录实际测试型号。\n1K 尺寸采用火山引擎官方资料。\n固定比例通过 size 提交完整像素尺寸，实测请求使用 n=1、response_format=url，同步返回 data[0].url。\n部分官方 2K 尺寸在当前上游返回“该模型未开放 4K 图片”，2K 表采用已成功生成的尺寸。",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1424,
+            "height": 800,
+            "request_size": "1424x800",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 800,
+            "height": 1424,
+            "request_size": "800x1424",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1248,
+            "height": 832,
+            "request_size": "1248x832",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 832,
+            "height": 1248,
+            "request_size": "832x1248",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:08:29+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:28+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:28+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:28+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:52+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:09:12+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:09:12+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 2464,
+            "height": 1056,
+            "request_size": "2464x1056",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:14:06+00:00"
+          }
+        ]
+      },
+      "billing_description": "按次计费，$1.8 / 请求。",
+      "notes": "本页提供 1K 与 2K 尺寸映射。参考图数量采用官方资料，参考图生图和图片编辑已由站点方确认支持。\n官方参数 https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh",
+      "sort_order": 220,
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "default_ratio": null,
+      "ratio_field": "size",
+      "supported_resolutions": [
+        "1K",
+        "2K"
+      ],
+      "default_resolution": "2K",
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-29T15:17:34.659304+00:00"
+    },
+    {
+      "model_name": "Seedream 5.5",
+      "display_name": "Seedream 5.5",
+      "description": "Seedream 图片生成，提供 1K 官方尺寸与 2K 实测尺寸，支持 8 种常用比例。",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "notes": "2K 尺寸于 2026-11-29 使用 https://api.kkone.vip 的 Seedream 5.5 实测，逐项下载返回图片核对实际宽高。两个型号共用该尺寸映射，tested_model 记录实际测试型号。\n1K 尺寸采用火山引擎官方资料。\n固定比例通过 size 提交完整像素尺寸，实测请求使用 n=1、response_format=url，同步返回 data[0].url。\n部分官方 2K 尺寸在当前上游返回“该模型未开放 4K 图片”，2K 表采用已成功生成的尺寸。",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1424,
+            "height": 800,
+            "request_size": "1424x800",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 800,
+            "height": 1424,
+            "request_size": "800x1424",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1248,
+            "height": 832,
+            "request_size": "1248x832",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 832,
+            "height": 1248,
+            "request_size": "832x1248",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:08:29+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:28+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:28+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:28+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:10:52+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:09:12+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:09:12+00:00"
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 2464,
+            "height": 1056,
+            "request_size": "2464x1056",
+            "source": "api_test",
+            "tested_model": "Seedream 5.5",
+            "tested_at": "2026-11-29T08:14:06+00:00"
+          }
+        ]
+      },
+      "billing_description": "按次计费，$1.5 / 请求。",
+      "notes": "本页提供 1K 与 2K 尺寸映射。参考图数量采用官方资料，参考图生图和图片编辑已由站点方确认支持。\n官方参数 https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh",
+      "sort_order": 230,
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "21:9"
+      ],
+      "default_ratio": null,
+      "ratio_field": "size",
+      "supported_resolutions": [
+        "1K",
+        "2K"
+      ],
+      "default_resolution": "2K",
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 10
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      },
+      "mode_overrides": [],
+      "updated_at": "2026-11-29T15:17:34.661033+00:00"
+    }
+  ]
+}

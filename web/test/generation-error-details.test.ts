@@ -25,4 +25,11 @@ describe("safe upstream error details", () => {
     test("upstream marker does not bypass URL hiding", () => {
         expect(generationErrorMessage("模型服务请求失败；上游：https://private.test")).toBe("模型服务请求失败");
     });
+    test("explains an in-flight reference upload separately from an OSS configuration failure", () => {
+        expect(generationErrorMessage("参考图片上传失败：相同素材正在上传，请稍后重试")).toBe("参考素材正在上传，请稍候重试。");
+        expect(generationErrorMessage("参考图片上传失败：connection reset by peer")).toBe("上传参考素材时网络异常，请稍后重试。");
+        expect(generationErrorMessage("参考图片上传失败：上传接口返回异常")).toBe("参考素材保存失败，请检查网络、上传权限和存储空间后重试。");
+        expect(generationErrorMessage("参考图片上传失败：存储配额不足")).toBe("存储空间不足，请清理空间或联系管理员扩容后重试。");
+        expect(generationErrorMessage("参考图片上传失败：bucket denied")).toBe("参考素材上传到对象存储失败，请检查对象存储配置后重试。");
+    });
 });

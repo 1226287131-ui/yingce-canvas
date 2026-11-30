@@ -49,7 +49,7 @@ func applyLegacyCanvasVideoSelection(input *canvasGenerationInput, profile *Vide
 }
 
 func validateLegacyCanvasVideoReferences(input canvasGenerationInput) error {
-	if input.Config.InterfaceType != "legacy-canvas-video-h3" || len(input.ReferenceImages) > 0 {
+	if (input.Config.InterfaceType != "legacy-canvas-video-h3" && input.Config.InterfaceType != "kk-api-minimax-h3") || len(input.ReferenceImages) > 0 {
 		return nil
 	}
 	if strings.EqualFold(input.Config.VQuality, "2K") || strings.EqualFold(input.Config.VQuality, "4K") {

@@ -29,7 +29,7 @@ export type ImageLayerPlan = {
 export function imageLayerPlannerError(config: AiConfig, model: string) {
     if (!model) return "请选择用于识图规划的文本模型";
     if (!configuredModelMatchesCapability(config, model, "text")) return "所选模型不是可用的文本模型";
-    if ((modelCapabilityConfigFor(config, model).text?.references.maxImages || 0) < 1) return "所选文本模型未配置识图输入，不能用于拆层规划；请选择支持参考图片的模型";
+    if (!modelCapabilityConfigFor(config, model).text) return "所选文本模型未配置识图输入，不能用于拆层规划；请选择支持参考图片的模型";
     return "";
 }
 

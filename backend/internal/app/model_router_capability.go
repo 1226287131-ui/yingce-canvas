@@ -38,8 +38,9 @@ type CapabilitySpec struct {
 }
 
 type InputConstraint struct {
-	Min int `json:"min"`
-	Max int `json:"max"`
+	Min       int  `json:"min"`
+	Max       int  `json:"max"`
+	Unlimited bool `json:"unlimited,omitempty"`
 }
 
 type OptionConstraint struct {
@@ -238,6 +239,9 @@ func NormalizeCapabilitySpec(spec CapabilitySpec) (CapabilitySpec, error) {
 		if name == "" || constraint.Min < 0 || constraint.Max < constraint.Min {
 			return spec, BadAuthRequest("输入能力范围无效")
 		}
+		if constraint.Unlimited && (spec.Capability != "text" || name != "image" || constraint.Max != 0) {
+			return spec, BadAuthRequest("无限输入能力只能用于文本模型的参考图片")
+		}
 		if _, exists := normalizedInputs[name]; exists {
 			return spec, BadAuthRequest("输入能力存在重复名称：" + name)
 		}
@@ -361,8 +365,8 @@ func MatchCapability(spec CapabilitySpec, intent ModelRequestIntent) CapabilityM
 			}
 			continue
 		}
-		if count < constraint.Min || count > constraint.Max {
-			addIssue("input", inputType, fmt.Sprintf("%s数量需在 %d-%d 之间", capabilityInputLabel(inputType), constraint.Min, constraint.Max))
+		if !inputConstraintAcceptsCount(constraint, count) {
+			addIssue("input", inputType, fmt.Sprintf("%s数量需在 %s 之间", capabilityInputLabel(inputType), inputConstraintRange(constraint)))
 		}
 	}
 	for inputType, constraint := range spec.Inputs {
@@ -385,6 +389,17 @@ func MatchCapability(spec CapabilitySpec, intent ModelRequestIntent) CapabilityM
 		}
 	}
 	return CapabilityMatch{Matched: len(reasons) == 0, Reasons: reasons, Issues: issues}
+}
+
+func inputConstraintAcceptsCount(constraint InputConstraint, count int) bool {
+	return count >= constraint.Min && (constraint.Unlimited || count <= constraint.Max)
+}
+
+func inputConstraintRange(constraint InputConstraint) string {
+	if constraint.Unlimited {
+		return fmt.Sprintf("%d-不限", constraint.Min)
+	}
+	return fmt.Sprintf("%d-%d", constraint.Min, constraint.Max)
 }
 
 // Image size intent and provider encoding share explicit preset mappings.

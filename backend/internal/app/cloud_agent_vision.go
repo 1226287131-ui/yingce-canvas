@@ -82,8 +82,8 @@ func cloudAgentImageMessageNodeID(message map[string]any) string {
 }
 
 // cloudAgentVisionEnabled 判断本轮渠道模型是否声明了图片输入能力。
-// 只有声明了 text.references.maxImages > 0 的文本模型才暴露看图工具，避免模型
-// 对着不支持图片的模型反复调用。
+// 文本模型的 text.references.maxImages 使用 0 表示不限，因此只要存在文本能力
+// 配置就允许看图；图片/视频模型仍保留各自的 0=不支持语义。
 func (s *Service) cloudAgentVisionEnabled(req CloudAgentRequest) bool {
 	_, err := s.cloudAgentVisionReferences(req)
 	return err == nil
@@ -91,7 +91,7 @@ func (s *Service) cloudAgentVisionEnabled(req CloudAgentRequest) bool {
 
 func (s *Service) cloudAgentVisionReferences(req CloudAgentRequest) (TextReferenceConfig, error) {
 	if req.CustomModelID != "" {
-		if capability := s.cloudAgentChannelTextCapability(req); capability != nil && capability.References.MaxImages > 0 {
+		if capability := s.cloudAgentChannelTextCapability(req); capability != nil {
 			return capability.References, nil
 		}
 		return TextReferenceConfig{}, BadAuthRequest("当前自定义模型未声明图片输入能力")
@@ -104,7 +104,7 @@ func (s *Service) cloudAgentVisionReferences(req CloudAgentRequest) (TextReferen
 		return TextReferenceConfig{}, BadAuthRequest("看图渠道模型不可用")
 	}
 	config, err := normalizedChannelModelCapability(channelModel)
-	if err != nil || config == nil || config.Text == nil || config.Text.References.MaxImages <= 0 {
+	if err != nil || config == nil || config.Text == nil {
 		return TextReferenceConfig{}, BadAuthRequest("当前模型未声明图片输入能力")
 	}
 	return config.Text.References, nil
@@ -193,7 +193,7 @@ func (s *Service) prepareCloudAgentImageInspection(userID, canvasID string, stat
 			"请依据仍在上下文中的图片回答，不要继续重复调用。"
 		return cloudAgentImageInspection{Receipt: receipt}, nil
 	}
-	if len(state.PendingImageInspections) >= limits.MaxImages {
+	if limits.MaxImages > 0 && len(state.PendingImageInspections) >= limits.MaxImages {
 		return nil, BadAuthRequest("本批看图数量已达到当前模型限制，请先处理已附图片，再分批查看")
 	}
 	return cloudAgentImageInspection{Receipt: receipt, ImageURL: stringValue(reference["storageKey"]), CacheKey: cacheKey}, nil
@@ -278,8 +278,12 @@ func (s *Service) cloudAgentImageReferences(userID string, req CloudAgentRequest
 	if err != nil {
 		return nil, err
 	}
-	drop := max(0, count-limits.MaxImages)
-	refs := make([]providerMedia, 0, min(count, limits.MaxImages))
+	maxImages := limits.MaxImages
+	if maxImages <= 0 {
+		maxImages = count
+	}
+	drop := max(0, count-maxImages)
+	refs := make([]providerMedia, 0, min(count, maxImages))
 	seen := map[string]bool{}
 	canonical.Messages = append([]map[string]any(nil), canonical.Messages...)
 	for i, message := range canonical.Messages {

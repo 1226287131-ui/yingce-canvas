@@ -11,7 +11,7 @@ import { audioMetadata, imageMetadata, videoMetadata } from "@/lib/canvas/canvas
 import { createCanvasNode } from "@/lib/canvas/canvas-project-domain";
 import { isAudioFile } from "@/lib/canvas/canvas-project-generation";
 import { fitImageNodeSize, fitNodeSize, VIDEO_NODE_MAX_SIZE } from "@/lib/canvas/canvas-node-size";
-import { CANVAS_UPLOAD_ACCEPT, createFileUploadPlaceholder, uploadNodeType, uploadPercent } from "@/lib/canvas/canvas-file-upload";
+import { CANVAS_UPLOAD_ACCEPT, createBatchUploadPlaceholders, createFileUploadPlaceholder, resolveBatchUploadPlaceholder, uploadNodeType, uploadPercent } from "@/lib/canvas/canvas-file-upload";
 import { resourceIdFromStorageKey, resourceStorageKey, uploadResourceFile } from "@/services/api/resources";
 import { uploadMediaFile } from "@/services/file-storage";
 import { resolveImageUrl, uploadImage } from "@/services/image-storage";
@@ -46,6 +46,7 @@ const NODE_STATUS_SUCCESS = "success" as const;
 const BATCH_UPLOAD_COLUMNS = 3;
 const BATCH_UPLOAD_COLUMN_GAP = 380;
 const BATCH_UPLOAD_ROW_GAP = 300;
+const BATCH_UPLOAD_CONCURRENCY = 4;
 const CANVAS_BATCH_TABLE_SELECTOR = "[data-canvas-batch-table]";
 
 function isBatchTableDragEvent(event: DragEvent<HTMLElement>) {
@@ -150,19 +151,21 @@ export function useCanvasUpload({
     }, [canvasId, domainProjectId, queryClient]);
 
     const activeUploadsRef = useRef(new Set<string>());
-    const createFileNode = useCallback(async (file: File, position: Position, replaceId?: string) => {
+    const createFileNode = useCallback(async (file: File, position: Position, replaceId?: string, reserved?: CanvasNodeData) => {
         const original = replaceId ? nodesRef.current.find((node) => node.id === replaceId) : undefined;
         if (replaceId && (!original || activeUploadsRef.current.has(replaceId))) return null;
-        const id = replaceId || `upload-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        if (reserved && !nodesRef.current.some((node) => node.id === reserved.id)) return null;
+        const id = replaceId || reserved?.id || `upload-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
         activeUploadsRef.current.add(id);
         const progress = startUploadStatus(replaceId ? "替换文件" : "上传文件", "读取文件信息", domainProjectId ? 4 : 3);
         try {
             const placeholder = await createFileUploadPlaceholder(id, file, position);
-            setNodes((current) => replaceId ? current.map((item) => item.id === id ? {
+            if (reserved && !nodesRef.current.some((node) => node.id === id)) return null;
+            setNodes((current) => reserved ? current.map((item) => item.id === id ? resolveBatchUploadPlaceholder(item, reserved, placeholder) : item) : replaceId ? current.map((item) => item.id === id ? {
                 ...item, width: placeholder.width, height: placeholder.height,
                 metadata: { ...item.metadata, fileUpload: "uploading", fileUploadProgress: undefined, status: undefined, size: undefined, errorDetails: undefined },
             } : item) : [...current, placeholder]);
-            selectInsertedNode(id, "close");
+            if (!reserved) selectInsertedNode(id, "close");
             let lastPercent: number | undefined;
             const onProgress = (loaded: number, total: number) => {
                 const percent = uploadPercent(loaded, total);
@@ -333,34 +336,34 @@ export function useCanvasUpload({
         setUploadModalOpen(false);
     }, []);
 
-    const handleUploadFiles = useCallback(async (files: File[]) => {
+    const handleUploadFiles = useCallback(async (files: File[], position?: Position) => {
         const supportedFiles = files.filter((file) => uploadNodeType(file));
         if (!supportedFiles.length) {
             message.warning("请选择图片、视频、音频或 TXT / Markdown 文件");
             return false;
         }
-        const center = uploadTargetRef.current?.position || getCanvasCenter();
-        const columns = Math.min(BATCH_UPLOAD_COLUMNS, supportedFiles.length);
-        const originX = center.x - ((columns - 1) * BATCH_UPLOAD_COLUMN_GAP) / 2;
-        const createdIds: string[] = [];
-        for (let index = 0; index < supportedFiles.length; index += 1) {
-            const file = supportedFiles[index];
-            const position = {
-                x: originX + (index % columns) * BATCH_UPLOAD_COLUMN_GAP,
-                y: center.y + Math.floor(index / columns) * BATCH_UPLOAD_ROW_GAP,
-            };
-            const createdId = await createFileNode(file, position);
-            if (createdId) createdIds.push(createdId);
-        }
-        if (!createdIds.length) return false;
-        setSelectedNodeIds(new Set(createdIds));
+        const center = position || uploadTargetRef.current?.position || getCanvasCenter();
+        const placeholders = createBatchUploadPlaceholders(supportedFiles, center);
+        setNodes((current) => [...current, ...placeholders]);
+        setSelectedNodeIds(new Set(placeholders.map((node) => node.id)));
         setSelectedConnectionId(null);
         setDialogNodeId(null);
+        let nextIndex = 0;
+        const createdIds: string[] = [];
+        await Promise.all(Array.from({ length: Math.min(BATCH_UPLOAD_CONCURRENCY, supportedFiles.length) }, async () => {
+            while (nextIndex < supportedFiles.length) {
+                const index = nextIndex++;
+                const placeholder = placeholders[index];
+                const id = await createFileNode(supportedFiles[index], center, undefined, placeholder);
+                if (id) createdIds.push(id);
+            }
+        }));
+        if (!createdIds.length) return false;
         const failedCount = supportedFiles.length - createdIds.length;
         if (failedCount) message.warning(`已添加 ${createdIds.length} 个文件，${failedCount} 个上传失败`);
         else message.success(`已添加 ${createdIds.length} 个文件到画布`);
         return true;
-    }, [createFileNode, getCanvasCenter, message, setDialogNodeId, setSelectedConnectionId, setSelectedNodeIds]);
+    }, [createFileNode, getCanvasCenter, message, setDialogNodeId, setNodes, setSelectedConnectionId, setSelectedNodeIds]);
 
     // 时间线专用：把本地音视频文件上传为直连媒体（仅时间线作用域，不创建画布节点），返回媒体描述数组。
     const uploadTimelineMedia = useCallback(async (files: File[]): Promise<TimelineDirectMedia[]> => {
@@ -571,7 +574,7 @@ export function useCanvasUpload({
         const files = Array.from(event.dataTransfer.files).filter((item) => uploadNodeType(item));
         if (!files.length) return;
         if (files.length > 1) {
-            void handleUploadFiles(files);
+            void handleUploadFiles(files, screenToCanvas(event.clientX, event.clientY));
             return;
         }
         const file = files[0];

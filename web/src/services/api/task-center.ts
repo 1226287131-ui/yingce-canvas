@@ -1,5 +1,5 @@
 import { generationErrorMessage } from "@/lib/generation-error";
-import { http, apiBaseURL, type BackendEnvelope } from "@/services/api/request";
+import { http, apiBaseURL, ApiError, type BackendEnvelope } from "@/services/api/request";
 import { consumeTaskTextStream, createTaskTextStreamParser, type TaskTextStreamEvent } from "@/services/api/task-text-stream";
 import { recordDiagnosticEvent } from "@/services/diagnostics/client-diagnostics";
 import { getActiveUserScope } from "@/lib/user-scope";
@@ -124,17 +124,26 @@ export type CreateTaskInput = {
     prompt: string;
     provider?: string;
     model?: string;
-	logicalModelId?: string;
+    logicalModelId?: string;
     input?: Record<string, unknown>;
 };
-export function createGenerationTask(input: CreateTaskInput) {
-    return http.post<GenerationTask>("/tasks", input).then((task) => {
-        recordDiagnosticEvent({ level: "info", category: "task", message: "任务已创建", taskId: task.id, projectId: task.projectId });
-        notifyCanvasTaskCreated(task);
-        // 创建任务时积分已被预占，不能等任务结束后才刷新可用余额。
-        window.dispatchEvent(new CustomEvent("wallet:updated"));
-        return task;
-    });
+export async function createGenerationTask(input: CreateTaskInput, signal?: AbortSignal) {
+    let task: GenerationTask;
+    try {
+        task = await http.post<GenerationTask>("/tasks", input, { signal, timeout: 45_000 });
+    } catch (error) {
+        // A lost response does not prove the task was rejected. Never retry a
+        // paid submission automatically; the task center may already contain it.
+        if (error instanceof ApiError && !signal?.aborted && (error.status === undefined || error.status >= 500 || error.status === 408)) {
+            throw new ApiError("任务提交未收到确认。请先到任务中心检查是否已创建，避免重复提交和扣费。", { reason: "task_submission_unconfirmed", retryable: false, cause: error });
+        }
+        throw error;
+    }
+    recordDiagnosticEvent({ level: "info", category: "task", message: "任务已创建", taskId: task.id, projectId: task.projectId });
+    notifyCanvasTaskCreated(task);
+    // 创建任务时积分已被预占，不能等任务结束后才刷新可用余额。
+    window.dispatchEvent(new CustomEvent("wallet:updated"));
+    return task;
 }
 
 export type GenerationTaskPageRequest = {

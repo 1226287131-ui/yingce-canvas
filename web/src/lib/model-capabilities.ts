@@ -112,6 +112,9 @@ export type VideoCapabilityConfig = {
         maxAudios: number;
         maxAudioBytes: number;
         maxAudioDurationSeconds: number;
+        maxTotalReferences?: number;
+        maxTotalVideoDurationSeconds?: number;
+        maxCombinedVideoDurationSeconds?: number;
     };
     duration: {
         selection: "range" | "enum";
@@ -447,7 +450,7 @@ export function defaultModelCapabilityConfig(protocol?: ModelProtocol, model = "
         streaming: true,
         contextWindowTokens: 128_000,
         maxOutputTokens: 16_384,
-        // 文本模型的视觉能力必须由管理员明确开启，不能根据模型名猜测。
+        // 文本模型的 maxImages 使用 0 表示不限；图片/视频模型仍按各自能力配置处理。
         references: { promptMaxChars: 32000, maxImages: 0, maxImageBytes: 0, maxVideos: 0, maxVideoBytes: 0 },
     };
     const video: VideoCapabilityConfig = {

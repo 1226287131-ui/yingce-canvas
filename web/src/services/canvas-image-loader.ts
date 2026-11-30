@@ -154,9 +154,16 @@ function pump() {
         image.onload = () => {
             if (job.settled || job.signal.aborted) return;
             image.onload = null;
+            if (typeof image.decode !== "function") {
+                settle(job, image);
+                return;
+            }
             void image.decode().then(
                 () => settle(job, image),
-                (error) => settle(job, undefined, error),
+                // onload can succeed while the optional predecode API rejects
+                // (e.g. browser decoder quirks). Let the visible img paint it,
+                // just as the full-size preview does.
+                (error) => image.complete && image.naturalWidth > 0 ? settle(job, image) : settle(job, undefined, error),
             );
         };
         image.onerror = () => settle(job, undefined, new Error("图片加载失败"));

@@ -22,7 +22,7 @@ export function buildImageToPrevisDisplayText() {
 }
 
 export function modelSupportsImageInspection(config: AiConfig, model: string) {
-    return (modelCapabilityConfigFor(config, model).text?.references.maxImages || 0) > 0;
+    return Boolean(modelCapabilityConfigFor(config, model).text);
 }
 
 /** 图片复现必须在真正支持图片输入的文本模型上运行。 */

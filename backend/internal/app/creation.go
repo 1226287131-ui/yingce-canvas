@@ -484,7 +484,7 @@ func (s *Service) prepareCreationTask(userID string, req CreateTaskRequest) (*mo
 					return nil, nil, "", e
 				}
 			}
-			if profile == nil || profile.Text == nil || profile.Text.References.MaxImages < len(typed.ReferenceImages) {
+			if profile == nil || profile.Text == nil || textReferenceImageLimitExceeded(profile.Text.References.MaxImages, len(typed.ReferenceImages)) {
 				return nil, nil, "", BadAuthRequest("当前文本模型未配置足够的图片理解能力")
 			}
 		}

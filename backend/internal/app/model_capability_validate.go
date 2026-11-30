@@ -27,7 +27,7 @@ func validateTextCapabilityConfig(value *TextCapabilityConfig) error {
 		return BadAuthRequest("提示词最大字符数必须在 1-1000000 之间")
 	}
 	for name, number := range map[string]int{"最大图片引用数": value.References.MaxImages, "最大视频引用数": value.References.MaxVideos} {
-		if number < 0 || number > 100 {
+		if number < 0 || number > maxTextReferenceImages {
 			return BadAuthRequest(name + "必须在 0-100 之间")
 		}
 	}
@@ -170,6 +170,9 @@ func validateVideoCapabilityConfig(value *VideoCapabilityConfig) error {
 	if value.References.MinImages > value.References.MaxImages {
 		return BadAuthRequest("最少图片引用数不能超过最大图片引用数")
 	}
+	if value.References.MaxTotalReferences < 0 || value.References.MaxTotalVideoDuration < 0 || value.References.MaxCombinedVideoDuration < 0 {
+		return BadAuthRequest("合计参考素材限制不能小于 0")
+	}
 	if value.References.MaxImageBytes < 0 || value.References.MaxVideoBytes < 0 || value.References.MaxAudioBytes < 0 || value.References.MaxVideoDuration < 0 || value.References.MaxAudioDuration < 0 {
 		return BadAuthRequest("引用素材限制不能小于 0")
 	}
@@ -279,6 +282,7 @@ func (s *Service) ValidateTaskCapability(input map[string]any) error {
 		applyFixedVideoResolution(&taskInput, normalized.Video)
 		if config, ok := input["config"].(map[string]any); ok {
 			config["size"], config["vquality"] = taskInput.Config.Size, taskInput.Config.VQuality
+			config["videoSeconds"] = taskInput.Config.VideoSeconds
 		}
 		return validateVideoTask(normalized.Video, taskInput)
 	}
@@ -319,6 +323,7 @@ func (s *Service) ValidateTaskCapability(input map[string]any) error {
 	if config, ok := input["config"].(map[string]any); ok {
 		config["size"] = taskInput.Config.Size
 		config["vquality"] = taskInput.Config.VQuality
+		config["videoSeconds"] = taskInput.Config.VideoSeconds
 	}
 	return validateVideoTask(normalized.Video, taskInput)
 }
@@ -331,9 +336,21 @@ func applyModelSpecificImageCapability(profile *ImageCapabilityConfig, _ string,
 	return profile
 }
 
-// applyFixedVideoResolution 让单档位 SKU 的预扣、恢复和上游请求保持同一分辨率。
+// applyFixedVideoResolution 在预扣和恢复入口应用协议默认值与单档位分辨率。
 func applyFixedVideoResolution(input *canvasGenerationInput, profile *VideoCapabilityConfig) {
 	if input == nil || profile == nil {
+		return
+	}
+	if input.Config.InterfaceType == "kk-api-video" || input.Config.InterfaceType == "kk-api-minimax-h3" {
+		if ratio := strings.TrimSpace(input.Config.Size); ratio == "" || strings.EqualFold(ratio, "auto") || strings.EqualFold(ratio, "default") {
+			input.Config.Size = profile.DefaultRatio
+		}
+		if isAutomaticVideoResolution(input.Config.VQuality) {
+			input.Config.VQuality = profile.DefaultResolution
+		}
+		if duration := strings.TrimSpace(input.Config.VideoSeconds); duration == "" || strings.EqualFold(duration, "auto") || strings.EqualFold(duration, "default") {
+			input.Config.VideoSeconds = strconv.Itoa(profile.Duration.Default)
+		}
 		return
 	}
 	applyLegacyCanvasVideoSelection(input, profile)
@@ -358,6 +375,9 @@ func validateVideoTask(profile *VideoCapabilityConfig, input canvasGenerationInp
 	if len(input.ReferenceImages) > profile.References.MaxImages || len(input.ReferenceVideos) > profile.References.MaxVideos || len(input.ReferenceAudios) > profile.References.MaxAudios {
 		return newModelCapabilityArgumentError("referenceNodeIds", "item_count", BadAuthRequest("参考素材数量超过当前模型限制"))
 	}
+	if profile.References.MaxTotalReferences > 0 && len(input.ReferenceImages)+len(input.ReferenceVideos)+len(input.ReferenceAudios) > profile.References.MaxTotalReferences {
+		return newModelCapabilityArgumentError("referenceNodeIds", "item_count", BadAuthRequest("参考图片、视频和音频合计数量超过当前模型限制"))
+	}
 	if model.IsVolcengineArkVideoProtocol(model.ChannelInterfaceType(input.Config.InterfaceType)) && len(input.ReferenceAudios) > 0 && len(input.ReferenceImages) == 0 && len(input.ReferenceVideos) == 0 {
 		return newModelCapabilityArgumentError("referenceNodeIds", "invalid_combination", BadAuthRequest("火山方舟全模态参考不支持纯音频或文本+音频，请同时添加参考图片或参考视频"))
 	}
@@ -369,7 +389,12 @@ func validateVideoTask(profile *VideoCapabilityConfig, input canvasGenerationInp
 			return newModelCapabilityArgumentError("referenceNodeIds", "unsupported_value", BadAuthRequest("参考图片文件超过当前模型大小限制"))
 		}
 	}
+	var totalVideoDuration int64
 	for _, media := range input.ReferenceVideos {
+		if (profile.References.MaxTotalVideoDuration > 0 || profile.References.MaxCombinedVideoDuration > 0) && media.DurationMs <= 0 {
+			return newModelCapabilityArgumentError("referenceNodeIds", "unsupported_value", BadAuthRequest("参考视频缺少时长信息，请重新加载素材"))
+		}
+		totalVideoDuration += media.DurationMs
 		if profile.References.MaxVideoBytes > 0 && media.Bytes > profile.References.MaxVideoBytes {
 			return newModelCapabilityArgumentError("referenceNodeIds", "unsupported_value", BadAuthRequest("参考视频文件超过当前模型大小限制"))
 		}
@@ -388,6 +413,12 @@ func validateVideoTask(profile *VideoCapabilityConfig, input canvasGenerationInp
 	seconds, err := strconv.Atoi(strings.TrimSpace(input.Config.VideoSeconds))
 	if err != nil || !videoDurationAllowed(profile.Duration, seconds) {
 		return newModelCapabilityArgumentError("durationSeconds", "unsupported_value", BadAuthRequest("视频时长不在当前模型支持范围内"))
+	}
+	if profile.References.MaxTotalVideoDuration > 0 && totalVideoDuration > int64(profile.References.MaxTotalVideoDuration)*1000 {
+		return newModelCapabilityArgumentError("referenceNodeIds", "unsupported_value", BadAuthRequest("参考视频合计时长超过当前模型限制"))
+	}
+	if profile.References.MaxCombinedVideoDuration > 0 && totalVideoDuration+int64(seconds)*1000 > int64(profile.References.MaxCombinedVideoDuration)*1000 {
+		return newModelCapabilityArgumentError("referenceNodeIds", "unsupported_value", BadAuthRequest("生成时长与参考视频合计时长超过当前模型限制"))
 	}
 	if input.Config.Size != "" && !videoRatioAllowed(profile.Ratios, input.Config.Size) {
 		return newModelCapabilityArgumentError("size", "unsupported_value", BadAuthRequest("画面比例不在当前模型支持范围内"))
@@ -426,7 +457,7 @@ func validateImageTask(profile *ImageCapabilityConfig, input canvasGenerationInp
 			return BadAuthRequest(fmt.Sprintf("Grok 图片完整提示词为 %d UTF-8 字节，超过上游 %d 字节限制。系统不会自动删改；请精简当前输入、连线文本、角色卡、画风或模板内容后重试", promptBytes, maxPromptBytes))
 		}
 	}
-	if len(input.ReferenceImages) > profile.References.MaxImages {
+	if profile.References.MaxImages > 0 && len(input.ReferenceImages) > profile.References.MaxImages {
 		return newModelCapabilityArgumentError("referenceNodeIds", "item_count", BadAuthRequest(fmt.Sprintf("当前图片模型最多支持 %d 张参考图", profile.References.MaxImages)))
 	}
 	for _, media := range input.ReferenceImages {

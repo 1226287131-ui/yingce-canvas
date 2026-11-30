@@ -244,6 +244,14 @@ CANVAS_BACKEND_DATA_DIR=/明确的数据目录 ./migrate-schema repair-canvas-re
 
 服务端校验最终售价和模型/规格版本，不重新计算覆盖手工价格。价格快照过期必须刷新后重试。所有模型与价格档在单事务中更新，增加价格版本、失效目录缓存；无效配置、归属错误、超限或并发版本冲突均不部分提交。不改变成本、规格、计费方式和启停状态；未启用规格保持原值。此接口不新增数据表或迁移，不追溯修改已下单的计费快照。
 
+### 个人渠道模型拉取
+
+`POST /api/ai/models` 使用登录态，接收 `baseUrl`、`apiKey`、`apiFormat` 和可选 `headers`，返回 `data.models[]`。当地址是 `https://api.kkone.vip` 或其 `/v1` 路径且连接类型为 OpenAI 时，后端在取得该密钥的模型列表后，匿名读取固定地址 `https://docs.kkone.vip/api/models`，按完整模型名匹配能力。
+
+已自动配置的条目返回 `protocol`、`capabilityConfig` 和 `configurationSource=kk-api`。未收录、能力缺项或协议未启用的条目返回 `configurationNotice`。匹配保留模型 ID 的原始大小写与计费型号，仅对名称大小写作兼容。文档请求限时 10 秒，读取或格式错误返回 502，前端保留原配置。重新拉取会应用最新文档中的协议和能力，保留已有模型定价。
+
+视频能力的 `references` 增加可选字段 `maxTotalReferences`、`maxTotalVideoDurationSeconds` 和 `maxCombinedVideoDurationSeconds`。正数分别限制全部素材合计数量、参考视频总时长、参考视频与生成视频的合计时长，缺省为未声明。总时长约束下参考视频必须具备有效时长信息。
+
 ### 用户模型目录
 
 `GET /model-catalog` 固定返回 `source=system`，直接查询所有启用系统渠道下的渠道模型，目录数据在 `channels[].models[]`，`models` 固定为空数组。不受逻辑模型开关影响，不反查逻辑模型或供应线路。每项的 `modelKey` 是调用标识，`displayName` 是一级分组展示名（未设置时归入 `未分类`），`icon` 是模型图标键，`channelLabel` 是二级渠道展示名。后台渠道模型创建与更新请求使用相同的 `channelLabel` 字段；服务端去除首尾空白后限制为 80 字，空值或与上游模型 ID 相同的值表示不固化该名称，读取时回退到上游模型 ID（默认与上游 ID 保持一致，上游改名时自动跟随）。

@@ -7,6 +7,7 @@ import { withOpenAIPromptCacheKey } from "@/lib/openai-prompt-cache";
 import { imageResponseFormatFor, modelCapabilityConfigFor, normalizeImageValue } from "@/lib/model-capabilities";
 import { buildGeminiImageGenerationConfig, parseGeminiImageDataUrl, type GeminiImageGenerationConfig } from "@/lib/gemini-image";
 import { isVolcengineArkImageProtocol } from "@/lib/model-protocols";
+import { runBackendGenerationTask } from "@/services/api/generation-task";
 import { aiApiUrl, aiHeaders, imageChannelTransport, postChannelJSON, postGeminiJSON, postVolcengineArkImage } from "@/services/api/image-transport";
 
 const IMAGE_OUTPUT_FORMAT = "png";
@@ -60,6 +61,11 @@ export async function requestGeneration(config: AiConfig, prompt: string, option
     const requestConfig = resolveModelRequestConfig(config, selectedModel);
     const imageProfile = modelCapabilityConfigFor(config, selectedModel).image!;
     validateImageCapability(imageProfile, []);
+    if (requestConfig.interfaceType === "kk-api-seedream") {
+        const result = await runBackendGenerationTask({ mode: "image", prompt, config: { ...config, model: selectedModel }, signal: options?.signal });
+        if (!result.images?.length) throw new Error("图片任务没有返回图片");
+        return result.images;
+    }
     const normalizedImage = normalizeImageValue(imageProfile, config, requestConfig.interfaceType);
     const n = Number(normalizedImage.count);
     if (requestConfig.interfaceType === "gemini-image") {
@@ -137,6 +143,11 @@ export async function requestEdit(config: AiConfig, prompt: string, references: 
     const requestConfig = resolveModelRequestConfig(config, selectedModel);
     const imageProfile = modelCapabilityConfigFor(config, selectedModel).image!;
     validateImageCapability(imageProfile, references, mask);
+    if (requestConfig.interfaceType === "kk-api-seedream") {
+        const result = await runBackendGenerationTask({ mode: "image", prompt, config: { ...config, model: selectedModel }, referenceImages: references, mask, signal: options?.signal });
+        if (!result.images?.length) throw new Error("图片任务没有返回图片");
+        return result.images;
+    }
     const normalizedImage = normalizeImageValue(imageProfile, config, requestConfig.interfaceType);
     const n = Number(normalizedImage.count);
     const requestPrompt = buildImageReferencePromptText(prompt, references);

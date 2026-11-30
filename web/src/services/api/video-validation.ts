@@ -14,6 +14,10 @@ export function assertVideoCapability(
 ) {
     if (references.length > profile.references.maxImages || videoReferences.length > profile.references.maxVideos || audioReferences.length > profile.references.maxAudios) throw new Error("参考素材数量超过当前模型限制");
     if (references.length < profile.references.minImages) throw new Error(`当前视频模型至少需要 ${profile.references.minImages} 张参考图`);
+    if (profile.references.maxTotalReferences && references.length + videoReferences.length + audioReferences.length > profile.references.maxTotalReferences) throw new Error("参考图片、视频和音频合计数量超过当前模型限制");
+    const totalVideoDuration = videoReferences.reduce((total, video) => total + (video.durationMs || 0), 0);
+    if (profile.references.maxTotalVideoDurationSeconds && totalVideoDuration > profile.references.maxTotalVideoDurationSeconds * 1000) throw new Error("参考视频合计时长超过当前模型限制");
+    if (profile.references.maxCombinedVideoDurationSeconds && totalVideoDuration + Number(seconds) * 1000 > profile.references.maxCombinedVideoDurationSeconds * 1000) throw new Error("生成时长与参考视频合计时长超过当前模型限制");
     if (!videoDurationAllowed(profile, Number(seconds))) throw new Error("视频时长不在当前模型支持范围内");
     if (profile.references.maxImageBytes > 0 && references.some((image) => (image.bytes || 0) > profile.references.maxImageBytes)) throw new Error("参考图片文件超过当前模型大小限制");
     for (const video of videoReferences) {

@@ -82,6 +82,10 @@ type ChannelModelCatalogItem struct {
 	SupportsImages         *bool                                `json:"supportsImages,omitempty"`
 	MinImages              *int                                 `json:"minImages,omitempty"`
 	MaxImages              *int                                 `json:"maxImages,omitempty"`
+	Protocol               string                               `json:"protocol,omitempty"`
+	CapabilityConfig       *ModelCapabilityConfig               `json:"capabilityConfig,omitempty"`
+	ConfigurationSource    string                               `json:"configurationSource,omitempty"`
+	ConfigurationNotice    string                               `json:"configurationNotice,omitempty"`
 }
 
 type ChannelModelCatalogDefaultParameters struct {
@@ -191,6 +195,9 @@ func (s *Service) FetchChannelModelCatalog(ctx context.Context, actor *model.Use
 	})
 	if s.isPluginEnabled() {
 		catalog = extendChannelModelCatalog(baseURL, apiFormat, headers, catalog)
+	}
+	if apiFormat == "openai" && isKKAPIBaseURL(baseURL) && len(catalog) > 0 {
+		return s.enrichKKAPIModelCatalog(ctx, catalog)
 	}
 	return catalog, nil
 }

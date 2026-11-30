@@ -10,6 +10,11 @@ import { CanvasNodeType } from "@/types/canvas";
 import { primeVideoPreviewFrame } from "./canvas-mention-chips";
 import { pointForOffset } from "./canvas-mention-editable";
 
+export function mentionPortalContainer(anchor: HTMLElement | null) {
+    // Stay in the editor's modal layer, outside its overflow-clipped content shell.
+    return anchor?.closest<HTMLElement>(".ant-modal-wrap") || document.body;
+}
+
 export function MentionMenu({
     anchor,
     connectedReferences,
@@ -169,7 +174,7 @@ export function MentionMenu({
                 )}
             </div>
         </div>,
-        document.body,
+        mentionPortalContainer(anchor),
     );
 }
 

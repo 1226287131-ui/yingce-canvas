@@ -4,6 +4,17 @@ import type { ModelChannel } from "@/stores/use-config-store";
 
 export type ChannelModelCatalogOption = { value: string; label?: string };
 
+export const KK_API_BASE_URL = "https://api.kkone.vip/v1";
+
+export function isKKAPIBaseURL(value: string) {
+    try {
+        const url = new URL(value.trim());
+        return url.protocol === "https:" && url.host === "api.kkone.vip" && !url.username && !url.password && !url.search && !url.hash && ["", "/v1"].includes(url.pathname.replace(/\/+$/, ""));
+    } catch {
+        return false;
+    }
+}
+
 export type ChannelModelCatalogItem = {
     id: string;
     displayName?: string;
@@ -22,6 +33,10 @@ export type ChannelModelCatalogItem = {
     supportsImages?: boolean;
     minImages?: number;
     maxImages?: number;
+    protocol?: ModelProtocol;
+    capabilityConfig?: ModelCapabilityConfig;
+    configurationSource?: "kk-api";
+    configurationNotice?: string;
 };
 
 type ChannelModelCost = NonNullable<ModelChannel["modelCosts"]>[number];
@@ -58,6 +73,10 @@ export function sanitizeChannelModelCatalogItem(value: unknown): ChannelModelCat
         supportsImages: typeof record.supportsImages === "boolean" ? record.supportsImages : undefined,
         minImages: nonNegativeInteger(record.minImages),
         maxImages: nonNegativeInteger(record.maxImages),
+        protocol: stringValue(record.protocol),
+        capabilityConfig: objectValue(record.capabilityConfig) ? record.capabilityConfig as ModelCapabilityConfig : undefined,
+        configurationSource: record.configurationSource === "kk-api" ? "kk-api" : undefined,
+        configurationNotice: stringValue(record.configurationNotice),
     });
 }
 
@@ -66,6 +85,23 @@ export function mergeFetchedChannelModelCosts(channel: ModelChannel, catalog: Ch
     const next: ChannelModelCost[] = [];
     for (const item of catalog) {
         const existing = existingByModel.get(item.id);
+        if (isKKAPIBaseURL(channel.baseUrl) && item.configurationSource === "kk-api" && ["kk-api-video", "kk-api-minimax-h3", "kk-api-seedream"].includes(item.protocol || "") && item.capabilityConfig && (item.modelType === "image" || item.modelType === "video")) {
+            next.push({
+                billingMode: "fixed_request",
+                unitPriceMicrocredits: 0,
+                ...existing,
+                model: item.id,
+                ...(item.displayName ? { displayName: item.displayName } : {}),
+                capability: item.modelType,
+                protocol: item.protocol,
+                capabilityConfig: structuredClone(item.capabilityConfig),
+            });
+            continue;
+        }
+        if (isKKAPIBaseURL(channel.baseUrl) && item.configurationNotice) {
+            if (existing) next.push(existing);
+            continue;
+        }
         const inferredProtocol = protocolForModelCatalog(item.supportedEndpointTypes);
         const inferredCapability = modelProtocolCapability(inferredProtocol) || item.modelType;
         if (existing) {
@@ -189,6 +225,10 @@ function compactCatalogItem(item: ChannelModelCatalogItem): ChannelModelCatalogI
         ...(item.supportsImages !== undefined ? { supportsImages: item.supportsImages } : {}),
         ...(item.minImages !== undefined ? { minImages: item.minImages } : {}),
         ...(item.maxImages !== undefined ? { maxImages: item.maxImages } : {}),
+        ...(item.protocol ? { protocol: item.protocol } : {}),
+        ...(item.capabilityConfig ? { capabilityConfig: item.capabilityConfig } : {}),
+        ...(item.configurationSource ? { configurationSource: item.configurationSource } : {}),
+        ...(item.configurationNotice ? { configurationNotice: item.configurationNotice } : {}),
     };
 }
 

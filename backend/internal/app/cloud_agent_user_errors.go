@@ -29,7 +29,8 @@ var (
 	taskErrorWrappedRequest        = regexp.MustCompile(`(?is)^Request failed with status code \d{3}\s*[:：-]?\s*(.+)$`)
 	taskErrorWrappedStatusPrefix   = regexp.MustCompile(`(?i)^\d{3}(?:\s+(?:Bad Gateway|Service Unavailable|Gateway Timeout|Internal Server Error|Not Found|Unauthorized|Forbidden|Too Many Requests))?\s*[:：-]?\s*`)
 	taskErrorStorageDisabled       = regexp.MustCompile(`(?i)\bUserDisable\b`)
-	taskErrorStorageUpload         = regexp.MustCompile(`(?i)(?:参考(?:图片|媒体)上传失败|OSS 上传失败|对象存储|腾讯云 COS|七牛云)`)
+	taskErrorStorageUpload         = regexp.MustCompile(`(?i)(?:OSS 上传失败|对象存储|腾讯云 COS|七牛云|\bbucket\b|AccessDenied|SignatureDoesNotMatch|InvalidAccessKeyId|NoSuchBucket|XMinio)`)
+	taskErrorReferenceUpload       = regexp.MustCompile(`(?i)参考(?:图片|媒体)上传失败`)
 )
 
 // userFacingTaskError 把任务里保存的原始错误转换成用户能看懂的中文原因。
@@ -193,10 +194,18 @@ func taskErrorStorageMessage(value string) string {
 	switch {
 	case value == "":
 		return ""
+	case strings.Contains(value, "相同素材正在上传") || strings.Contains(value, "参考素材正在上传"):
+		return "参考素材正在上传，请稍候重试。"
 	case taskErrorStorageDisabled.MatchString(value):
 		return "对象存储账号已停用，请检查或更换对象存储配置。"
+	case strings.Contains(value, "存储配额不足") || strings.Contains(value, "配额不足") || strings.Contains(value, "存储空间不足"):
+		return "存储空间不足，请清理空间或联系管理员扩容后重试。"
 	case taskErrorStorageUpload.MatchString(value):
 		return "参考素材上传到对象存储失败，请检查对象存储配置后重试。"
+	case taskErrorReferenceUpload.MatchString(value) && taskErrorNetworkPattern.MatchString(value):
+		return taskErrorNetworkMessage
+	case taskErrorReferenceUpload.MatchString(value):
+		return "参考素材保存失败，请检查网络、上传权限和存储空间后重试。"
 	}
 	return ""
 }

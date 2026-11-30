@@ -2,7 +2,7 @@ import { http } from "@/services/api/request";
 import type { ModelTag } from "@/lib/model-tags";
 import type { ImageResolutionOption } from "@/lib/image-resolution-tiers";
 
-export type InputConstraint = { min: number; max: number };
+export type InputConstraint = { min: number; max: number; unlimited?: boolean };
 export type OptionConstraint = { values?: unknown[]; min?: number; max?: number; step?: number };
 export type CapabilityImageSizePreset = ImageResolutionOption;
 export type CapabilityImageSize = {
