@@ -49,9 +49,11 @@ type kkAPIModel struct {
 		MaxCombinedSeconds *int `json:"max_combined_seconds"`
 	} `json:"reference_video_rules"`
 	Image struct {
-		Endpoint  string `json:"generation_endpoint"`
-		SizeField string `json:"size_field"`
-		Presets   []struct {
+		Protocol     string `json:"protocol"`
+		Endpoint     string `json:"generation_endpoint"`
+		EditEndpoint string `json:"edit_endpoint"`
+		SizeField    string `json:"size_field"`
+		Presets      []struct {
 			Resolution string `json:"resolution"`
 			Ratio      string `json:"ratio"`
 			Width      int    `json:"width"`
@@ -144,6 +146,7 @@ func (s *Service) applyKKAPIModelCatalog(catalog []ChannelModelCatalogItem, docu
 var kkAPITotalReferences = regexp.MustCompile(`参考图片、视频和音频合计最多\s*(\d+)\s*个`)
 var kkAPIPromptLimit = regexp.MustCompile(`提示词最多\s*(\d+)\s*字`)
 var kkAPIDiscreteDurations = regexp.MustCompile(`生成时长仅支持\s*([0-9、,，\s]+)\s*秒`)
+var kkAPIImageRatio = regexp.MustCompile(`^[1-9][0-9]*:[1-9][0-9]*$`)
 
 func kkAPINoteLimit(pattern *regexp.Regexp, notes string) int {
 	match := pattern.FindStringSubmatch(notes)
@@ -243,26 +246,54 @@ func kkAPIModelCapability(document kkAPIModel) (string, *ModelCapabilityConfig, 
 }
 
 func kkAPIImageCapability(document kkAPIModel) (string, *ModelCapabilityConfig, error) {
-	if document.Image.Endpoint != "/v1/images/generations" || document.Image.SizeField != "size" || len(document.Image.Presets) == 0 || document.References.Images.Max == nil {
+	imageProtocol := "kk-api-seedream"
+	switch {
+	case document.Image.Protocol == "gemini" && document.Image.Endpoint == "/v1beta/models/"+url.PathEscape(document.Name)+":generateContent" && document.Image.SizeField == "generationConfig.imageConfig.imageSize":
+		imageProtocol = "gemini-image"
+	case document.Image.Endpoint == "/v1/images/generations" && document.Image.SizeField == "size":
+		if document.Image.EditEndpoint == "/v1/images/edits" {
+			imageProtocol = "openai-image"
+		} else if document.Image.EditEndpoint != "" {
+			return "", nil, fmt.Errorf("unsupported KK image edit endpoint")
+		}
+	default:
+		return "", nil, fmt.Errorf("unsupported KK image protocol")
+	}
+	if len(document.Image.Presets) == 0 || document.References.Images.Max == nil {
 		return "", nil, fmt.Errorf("incomplete KK image capability")
 	}
 	profile := &ImageCapabilityConfig{
 		References:     ImageReferenceConfig{PromptMaxChars: 32000, MaxImages: *document.References.Images.Max},
-		Size:           ImageSizeConfig{Parameter: "aspect_ratio", Values: document.Ratios, Default: kkAPIDefault(document.Ratios, document.DefaultRatio), DefaultTier: strings.ToLower(document.DefaultResolution)},
-		Resolution:     ImageResolutionConfig{Supported: true, Default: strings.ToLower(document.DefaultResolution)},
+		Size:           ImageSizeConfig{Parameter: "aspect_ratio"},
+		Resolution:     ImageResolutionConfig{Supported: true},
 		Quality:        ImageQualityConfig{Default: "auto"},
 		ResponseFormat: ParameterSupport{Supported: true, Default: "url"},
 		MaxOutputs:     1,
 	}
 	for _, preset := range document.Image.Presets {
-		if !containsCapabilityString(document.Ratios, preset.Ratio) || !containsCapabilityString(document.Resolutions, preset.Resolution) {
+		// The summary lists may be null while the detailed size table is complete.
+		// Explicit summary lists still restrict which table entries can be imported.
+		if (len(document.Ratios) > 0 && !containsCapabilityString(document.Ratios, preset.Ratio)) || (len(document.Resolutions) > 0 && !containsCapabilityString(document.Resolutions, preset.Resolution)) {
 			continue
 		}
 		tier := strings.ToLower(preset.Resolution)
-		profile.Size.Presets = append(profile.Size.Presets, ImageSizePreset{Tier: tier, Ratio: preset.Ratio, Size: preset.Size, Width: preset.Width, Height: preset.Height})
+		pixels := fmt.Sprintf("%dx%d", preset.Width, preset.Height)
+		if tier == "" || !kkAPIImageRatio.MatchString(preset.Ratio) || preset.Width <= 0 || preset.Height <= 0 || (imageProtocol != "gemini-image" && preset.Size != pixels) || (imageProtocol == "gemini-image" && preset.Size != strings.ToUpper(tier)) {
+			return "", nil, fmt.Errorf("invalid KK image size preset")
+		}
+		profile.Size.Presets = append(profile.Size.Presets, ImageSizePreset{Tier: tier, Ratio: preset.Ratio, Size: pixels, Width: preset.Width, Height: preset.Height})
+		if !containsCapabilityString(profile.Size.Values, preset.Ratio) {
+			profile.Size.Values = append(profile.Size.Values, preset.Ratio)
+		}
 		if !containsCapabilityString(profile.Resolution.Values, tier) {
 			profile.Resolution.Values = append(profile.Resolution.Values, tier)
 		}
 	}
-	return "kk-api-seedream", &ModelCapabilityConfig{Version: 1, Image: profile}, nil
+	if len(profile.Size.Presets) == 0 {
+		return "", nil, fmt.Errorf("KK image capability has no selectable sizes")
+	}
+	profile.Size.Default = kkAPIDefault(profile.Size.Values, document.DefaultRatio)
+	profile.Resolution.Default = kkAPIDefault(profile.Resolution.Values, strings.ToLower(document.DefaultResolution))
+	profile.Size.DefaultTier = profile.Resolution.Default
+	return imageProtocol, &ModelCapabilityConfig{Version: 1, Image: profile}, nil
 }

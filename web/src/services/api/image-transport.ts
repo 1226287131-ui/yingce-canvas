@@ -1,5 +1,6 @@
 import { buildApiUrl, isSystemProxyBaseUrl, resolveBackendApiUrl, type AiConfig } from "@/stores/use-config-store";
 import { createClientId } from "@/lib/client-id";
+import { isKKAPIBaseURL } from "@/lib/channel-model-catalog";
 import { appendProviderApiPath } from "@/lib/provider-api-url";
 import { createChannelTransport } from "@/services/api/channel-transport";
 import type { GeminiPayload, ImageApiResponse, RequestOptions } from "@/services/api/image-contracts";
@@ -21,6 +22,7 @@ export async function postVolcengineArkImage(config: Parameters<typeof createCha
 }
 
 export function geminiBaseUrl(config: Pick<AiConfig, "baseUrl">) {
+    if (isKKAPIBaseURL(config.baseUrl)) return new URL("/v1beta", config.baseUrl).toString();
     const normalizedBaseUrl = resolveBackendApiUrl(config.baseUrl);
     const pathname = new URL(normalizedBaseUrl, "https://canvas.invalid").pathname.replace(/\/+$/, "");
     return appendProviderApiPath(normalizedBaseUrl, isSystemProxyBaseUrl(normalizedBaseUrl) || /\/(v1|v1beta)$/i.test(pathname) ? "" : "/v1beta");

@@ -124,12 +124,14 @@ export function resolveImageRequestSize(profile: ImageCapabilityConfig, quality:
         const tier = profile.parameters ? (profile.resolution.supported ? explicitTier : imageSingleSizeTier(profile)) : explicitTier || (normalized === "low" ? "1k" : normalized === "medium" ? "2k" : normalized === "high" ? "4k" : undefined);
         const pixels = parseImageDimensions(request.value);
         const exactPixels = !profile.resolution.supported && !mapsQuality && !explicitTier && profile.size.values.includes(request.value) && Boolean(pixels);
-        if (
-            tier &&
-            !profile.size.presets.some((preset) => (preset.tier === tier && (preset.size === request.value || (!pixels && resolveAspectRatio(preset.ratio) === resolveAspectRatio(request.value)))) || (exactPixels && preset.size === request.value))
-        ) {
+        const preset = profile.size.presets.find((preset) => (preset.tier === tier && (preset.size === request.value || (!pixels && resolveAspectRatio(preset.ratio) === resolveAspectRatio(request.value)))) || (exactPixels && preset.size === request.value));
+        if (tier && !preset) {
             throw new Error("当前分辨率不支持所选图片宽高比");
         }
+        if (preset && profile.parameters?.some((field) => field.name === "size" && field.enabled !== false && field.encoding === "pixels")) {
+            return { parameter: "size" as const, value: preset.size };
+        }
+        if (preset) return { parameter: "aspect_ratio" as const, value: preset.ratio };
     }
     const dimensions = parseImageDimensions(request.value);
     if (dimensions && profile.parameters?.some((field) => field.name === "size" && field.enabled !== false && field.encoding === "pixels")) {

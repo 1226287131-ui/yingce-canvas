@@ -5,10 +5,7 @@
     {
       "model_name": "MiniMax-H3",
       "display_name": "",
-      "description": "支持 768P、1080P、2K、4K；最多支持 9 张参考图、3 个参考视频、3 个参考音频。",
-      "billing_description": "截图计价：按视频分辨率定价。",
       "notes": "初始资料来自原站文档。尚未逐模型确认的字段保留为空，发布前请核对上游能力。",
-      "sort_order": 10,
       "supported_ratios": [
         "16:9",
         "9:16",
@@ -20,7 +17,6 @@
         "21:9"
       ],
       "default_ratio": null,
-      "ratio_field": "aspect_ratio",
       "supported_resolutions": [
         "768p",
         "1080p",
@@ -57,17 +53,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T05:44:47.491677+00:00"
+      }
     },
     {
       "model_name": "muse（按秒计费）",
       "display_name": "",
-      "description": "720p 视频生成，仅支持 10、20、30、40 秒，最多 4 张参考图。",
-      "billing_description": "截图计价：按秒计费。",
       "notes": "生成时长仅支持 10、20、30、40 秒。\n参考图片、视频和音频合计最多 4 个。\n视频参考的素材数量上限为 0。\n音频参考的素材数量上限为 0。\n能力资料核对于 2026-11-27。",
-      "sort_order": 20,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -76,7 +67,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -110,17 +100,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.104018+00:00"
+      }
     },
     {
       "model_name": "video-v2",
       "display_name": "",
-      "description": "720p 视频生成，支持 4–15 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。",
-      "billing_description": "截图计价：按条计费。",
       "notes": "生成时长支持 4–15 秒。\n参考图片、视频和音频合计最多 15 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
-      "sort_order": 30,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -129,7 +114,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -163,17 +147,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.019552+00:00"
+      }
     },
     {
       "model_name": "video-v2-特价版",
       "display_name": "",
-      "description": "720p 视频生成，支持 2–15 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。",
-      "billing_description": "截图计价：按条计费。",
       "notes": "生成时长支持 2–15 秒。\n参考图片、视频和音频合计最多 15 个。\n时长以 1 秒为步长。\n支持人脸参考。\n上游结构化时长字段为 2–20 秒，文字描述为 2–15 秒。本页暂按两处资料共同确认的 2–15 秒列出，16–20 秒待上游确认。\n能力资料核对于 2026-11-27。",
-      "sort_order": 70,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -182,7 +161,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -216,17 +194,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-27T06:41:08.786550+00:00"
+      }
     },
     {
       "model_name": "video-v2-fast",
       "display_name": "",
-      "description": "720p 视频生成，支持 4–15 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。",
-      "billing_description": "截图计价：按条计费。",
       "notes": "生成时长支持 4–15 秒。\n参考图片、视频和音频合计最多 15 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
-      "sort_order": 80,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -235,7 +208,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -269,17 +241,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.037341+00:00"
+      }
     },
     {
       "model_name": "video-v3",
       "display_name": "",
-      "description": "720p 视频生成，支持 5–30 秒，最多 30 张参考图、10 段参考视频、10 个参考音频。",
-      "billing_description": "截图计价：按秒计费。",
       "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 50 个。\n时长以 1 秒为步长。\n支持人脸参考。\n提示词最多 15000 字符。\n能力资料核对于 2026-11-27。",
-      "sort_order": 90,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -288,7 +255,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -322,17 +288,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": "参考视频产生额外的计费时长，每 1 秒参考视频按 1 秒生成时长累计，多段参考视频按时长总和计算。具体费用以本站计费配置为准。"
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.029400+00:00"
+      }
     },
     {
       "model_name": "video-v3-480p",
       "display_name": "",
-      "description": "480p 视频生成，支持 5–30 秒，最多 30 张参考图、10 段参考视频、10 个参考音频。",
-      "billing_description": "截图计价：按秒计费。",
       "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 50 个。\n时长以 1 秒为步长。\n支持人脸参考。\n提示词最多 15000 字符。\n能力资料核对于 2026-11-27。",
-      "sort_order": 100,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -341,7 +302,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "480p"
       ],
@@ -375,17 +335,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": "参考视频产生额外的计费时长，每 1 秒参考视频按 1 秒生成时长累计，多段参考视频按时长总和计算。具体费用以本站计费配置为准。"
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.044251+00:00"
+      }
     },
     {
       "model_name": "video-v3-720P（按条计费）",
       "display_name": "",
-      "description": "720p 视频生成，支持 5–30 秒，最多 30 张参考图、10 段参考视频、10 个参考音频。",
-      "billing_description": "截图计价：按条计费。",
       "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 30 个。\n时长以 1 秒为步长。\n提示词最多 15000 字符。\n支持人脸参考。\n能力资料核对于 2026-11-27。",
-      "sort_order": 110,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -394,7 +349,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -428,17 +382,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": true,
         "notes": "所有参考视频时长合计最多 15 秒。"
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.067880+00:00"
+      }
     },
     {
       "model_name": "video-v3-特价版",
       "display_name": "",
-      "description": "720p 视频生成，支持 4–30 秒，最多 9 张参考图、3 段参考视频、3 个参考音频。480p 生成，经火山高清处理输出 720p。",
-      "billing_description": "截图计价：按条计费。",
       "notes": "生成时长支持 4–30 秒整数时长。\n480p 生成，经火山高清处理输出 720p。\n参考图片、视频和音频合计最多 15 个。\n能力资料核对于 2026-11-27。",
-      "sort_order": 120,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -447,7 +396,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -481,17 +429,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-27T07:31:38.125524+00:00"
+      }
     },
     {
       "model_name": "wan-3-480",
       "display_name": "",
-      "description": "480p 视频生成，支持 5–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
-      "billing_description": "截图计价：按秒计费。",
       "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
-      "sort_order": 150,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -500,7 +443,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "480p"
       ],
@@ -534,17 +476,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.111405+00:00"
+      }
     },
     {
       "model_name": "muse（按条计费）",
       "display_name": "",
-      "description": "视频生成，固定 10 秒，最多 10 张参考图、10 段参考视频、10 个参考音频。",
-      "billing_description": "按条计费。",
       "notes": "生成时长固定 10 秒。\n参考图片、视频和音频合计最多 10 个。\n上游能力资料未列出支持的分辨率，分辨率待确认。\n能力资料核对于 2026-11-27。",
-      "sort_order": 160,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -553,7 +490,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -587,17 +523,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-28T05:32:49.320227+00:00"
+      }
     },
     {
       "model_name": "wan3-720",
       "display_name": "",
-      "description": "720p 视频生成，支持 5–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
-      "billing_description": "按秒计费。",
       "notes": "生成时长支持 5–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n能力资料核对于 2026-11-27。",
-      "sort_order": 170,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -606,7 +537,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -640,17 +570,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.130671+00:00"
+      }
     },
     {
       "model_name": "wan3.0-480（按条计费）",
       "display_name": "",
-      "description": "480p 视频生成，支持 2–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
-      "billing_description": "按条计费。",
       "notes": "生成时长支持 2–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n提示词最多 5000 字。\n能力资料核对于 2026-11-27。",
-      "sort_order": 180,
       "supported_ratios": [
         "16:9",
         "9:16",
@@ -659,7 +584,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "480p"
       ],
@@ -693,17 +617,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.138587+00:00"
+      }
     },
     {
       "model_name": "wan3.0-720（按条计费）",
       "display_name": "",
-      "description": "720p 视频生成，支持 2–30 秒，最多 10 张参考图、5 段参考视频、5 个参考音频。",
-      "billing_description": "按条计费。",
       "notes": "生成时长支持 2–30 秒。\n参考图片、视频和音频合计最多 20 个。\n时长以 1 秒为步长。\n提示词最多 20000 字。\n能力资料核对于 2026-11-27。",
-      "sort_order": 190,
       "supported_ratios": [
         "16:9",
         "9:16",
@@ -712,7 +631,6 @@
         "3:4"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -746,17 +664,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-26T16:52:02.148399+00:00"
+      }
     },
     {
       "model_name": "vidu-720",
       "display_name": "",
-      "description": "720p 图生视频，支持 2–16 秒，需至少 1 张参考图，最多 10 张参考图和 3 个参考音频。",
-      "billing_description": "按条计费。",
       "notes": "生成时长支持 2–16 秒。\n参考图片、视频和音频合计最多 13 个。\n时长以 1 秒为步长。\n视频参考的素材数量上限为 0。\n至少上传 1 张参考图片。\n首尾帧模式不支持。\n能力资料核对于 2026-11-27。",
-      "sort_order": 200,
       "supported_ratios": [
         "1:1",
         "16:9",
@@ -766,7 +679,6 @@
         "21:9"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "720p"
       ],
@@ -800,17 +712,12 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-27T06:41:08.805142+00:00"
+      }
     },
     {
       "model_name": "MAGI2-1080",
       "display_name": "",
-      "description": "1080p 视频生成，支持 5–30 秒，最多 10 张参考图、3 段参考视频、3 个参考音频。",
-      "billing_description": "按条计费",
       "notes": "固定 1080p。\n生成时长支持 5–30 秒整数时长。\n参考图片、视频和音频合计最多 16 个。\n提示词最多 20000 字。\n能力资料核对于 2026-11-28。",
-      "sort_order": 210,
       "supported_ratios": [
         "16:9",
         "9:16",
@@ -820,7 +727,6 @@
         "21:9"
       ],
       "default_ratio": null,
-      "ratio_field": "ratio",
       "supported_resolutions": [
         "1080p"
       ],
@@ -854,19 +760,15 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-28T06:40:52.357045+00:00"
+      }
     },
     {
       "model_name": "Seedream 5.0 Pro",
       "display_name": "Seedream 5.0 Pro",
-      "description": "Seedream 图片生成，提供 1K 官方尺寸与 2K 实测尺寸，支持 8 种常用比例。",
       "model_type": "image",
       "image_capabilities": {
         "generation_endpoint": "/v1/images/generations",
         "size_field": "size",
-        "notes": "2K 尺寸于 2026-11-29 使用 https://api.kkone.vip 的 Seedream 5.5 实测，逐项下载返回图片核对实际宽高。两个型号共用该尺寸映射，tested_model 记录实际测试型号。\n1K 尺寸采用火山引擎官方资料。\n固定比例通过 size 提交完整像素尺寸，实测请求使用 n=1、response_format=url，同步返回 data[0].url。\n部分官方 2K 尺寸在当前上游返回“该模型未开放 4K 图片”，2K 表采用已成功生成的尺寸。",
         "size_presets": [
           {
             "resolution": "1K",
@@ -1030,9 +932,7 @@
           }
         ]
       },
-      "billing_description": "按次计费，$1.8 / 请求。",
       "notes": "本页提供 1K 与 2K 尺寸映射。参考图数量采用官方资料，参考图生图和图片编辑已由站点方确认支持。\n官方参数 https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh",
-      "sort_order": 220,
       "supported_ratios": [
         "1:1",
         "4:3",
@@ -1044,7 +944,6 @@
         "21:9"
       ],
       "default_ratio": null,
-      "ratio_field": "size",
       "supported_resolutions": [
         "1K",
         "2K"
@@ -1079,19 +978,15 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
-      },
-      "mode_overrides": [],
-      "updated_at": "2026-11-29T15:17:34.659304+00:00"
+      }
     },
     {
       "model_name": "Seedream 5.5",
       "display_name": "Seedream 5.5",
-      "description": "Seedream 图片生成，提供 1K 官方尺寸与 2K 实测尺寸，支持 8 种常用比例。",
       "model_type": "image",
       "image_capabilities": {
         "generation_endpoint": "/v1/images/generations",
         "size_field": "size",
-        "notes": "2K 尺寸于 2026-11-29 使用 https://api.kkone.vip 的 Seedream 5.5 实测，逐项下载返回图片核对实际宽高。两个型号共用该尺寸映射，tested_model 记录实际测试型号。\n1K 尺寸采用火山引擎官方资料。\n固定比例通过 size 提交完整像素尺寸，实测请求使用 n=1、response_format=url，同步返回 data[0].url。\n部分官方 2K 尺寸在当前上游返回“该模型未开放 4K 图片”，2K 表采用已成功生成的尺寸。",
         "size_presets": [
           {
             "resolution": "1K",
@@ -1255,9 +1150,7 @@
           }
         ]
       },
-      "billing_description": "按次计费，$1.5 / 请求。",
       "notes": "本页提供 1K 与 2K 尺寸映射。参考图数量采用官方资料，参考图生图和图片编辑已由站点方确认支持。\n官方参数 https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh",
-      "sort_order": 230,
       "supported_ratios": [
         "1:1",
         "4:3",
@@ -1269,7 +1162,6 @@
         "21:9"
       ],
       "default_ratio": null,
-      "ratio_field": "size",
       "supported_resolutions": [
         "1K",
         "2K"
@@ -1304,9 +1196,5949 @@
         "max_combined_seconds": null,
         "sum_reference_durations": null,
         "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
       },
-      "mode_overrides": [],
-      "updated_at": "2026-11-29T15:17:34.661033+00:00"
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。",
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "5:4",
+        "4:5",
+        "2:1",
+        "1:2",
+        "21:9",
+        "9:21",
+        "3:1",
+        "1:3"
+      ],
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2-cf",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。\n-cf 与 gpt-image-2 使用相同协议和配置参数，请求中的 model 保留完整 -cf 编码。",
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "5:4",
+        "4:5",
+        "2:1",
+        "1:2",
+        "21:9",
+        "9:21",
+        "3:1",
+        "1:3"
+      ],
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2.5-flare",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。",
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "5:4",
+        "4:5",
+        "2:1",
+        "1:2",
+        "21:9",
+        "9:21",
+        "3:1",
+        "1:3"
+      ],
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2.5-flare-cf",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。\n-cf 与 gpt-image-2.5-flare 使用相同协议和配置参数，请求中的 model 保留完整 -cf 编码。",
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "5:4",
+        "4:5",
+        "2:1",
+        "1:2",
+        "21:9",
+        "9:21",
+        "3:1",
+        "1:3"
+      ],
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2.5-sunburst",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。",
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "5:4",
+        "4:5",
+        "2:1",
+        "1:2",
+        "21:9",
+        "9:21",
+        "3:1",
+        "1:3"
+      ],
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2.5-sunburst-cf",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。\n-cf 与 gpt-image-2.5-sunburst 使用相同协议和配置参数，请求中的 model 保留完整 -cf 编码。",
+      "supported_ratios": [
+        "1:1",
+        "4:3",
+        "3:4",
+        "16:9",
+        "9:16",
+        "3:2",
+        "2:3",
+        "5:4",
+        "4:5",
+        "2:1",
+        "1:2",
+        "21:9",
+        "9:21",
+        "3:1",
+        "1:3"
+      ],
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2.6-cf",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。\n-cf 与 gpt-image-2.6 使用相同协议和配置参数，请求中的 model 保留完整 -cf 编码。\ngpt-image-2.6 为本站模型编码，参数采用官方 2.6 系列的通用配置。",
+      "supported_ratios": null,
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2.6-flare",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。",
+      "supported_ratios": null,
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "gpt-image-2.6-sunburst",
+      "display_name": "",
+      "model_type": "image",
+      "image_capabilities": {
+        "generation_endpoint": "/v1/images/generations",
+        "size_field": "size",
+        "edit_endpoint": "/v1/images/edits",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1024x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1152,
+            "height": 864,
+            "request_size": "1152x864",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 864,
+            "height": 1152,
+            "request_size": "864x1152",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1280,
+            "height": 720,
+            "request_size": "1280x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 720,
+            "height": 1280,
+            "request_size": "720x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1536,
+            "height": 1024,
+            "request_size": "1536x1024",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 1024,
+            "height": 1536,
+            "request_size": "1024x1536",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1120,
+            "height": 896,
+            "request_size": "1120x896",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 896,
+            "height": 1120,
+            "request_size": "896x1120",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:1",
+            "width": 1440,
+            "height": 720,
+            "request_size": "1440x720",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:2",
+            "width": 720,
+            "height": 1440,
+            "request_size": "720x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1568,
+            "height": 672,
+            "request_size": "1568x672",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:21",
+            "width": 672,
+            "height": 1568,
+            "request_size": "672x1568",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:1",
+            "width": 1776,
+            "height": 592,
+            "request_size": "1776x592",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:3",
+            "width": 592,
+            "height": 1776,
+            "request_size": "592x1776",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2048x2048",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2304,
+            "height": 1728,
+            "request_size": "2304x1728",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1728,
+            "height": 2304,
+            "request_size": "1728x2304",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2560,
+            "height": 1440,
+            "request_size": "2560x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1440,
+            "height": 2560,
+            "request_size": "1440x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2496,
+            "height": 1664,
+            "request_size": "2496x1664",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1664,
+            "height": 2496,
+            "request_size": "1664x2496",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2240,
+            "height": 1792,
+            "request_size": "2240x1792",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1792,
+            "height": 2240,
+            "request_size": "1792x2240",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:1",
+            "width": 2880,
+            "height": 1440,
+            "request_size": "2880x1440",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:2",
+            "width": 1440,
+            "height": 2880,
+            "request_size": "1440x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3024,
+            "height": 1296,
+            "request_size": "3024x1296",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:21",
+            "width": 1296,
+            "height": 3024,
+            "request_size": "1296x3024",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:1",
+            "width": 3504,
+            "height": 1168,
+            "request_size": "3504x1168",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:3",
+            "width": 1168,
+            "height": 3504,
+            "request_size": "1168x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 2880,
+            "height": 2880,
+            "request_size": "2880x2880",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 3264,
+            "height": 2448,
+            "request_size": "3264x2448",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 2448,
+            "height": 3264,
+            "request_size": "2448x3264",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 3840,
+            "height": 2160,
+            "request_size": "3840x2160",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 2160,
+            "height": 3840,
+            "request_size": "2160x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 3504,
+            "height": 2336,
+            "request_size": "3504x2336",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 2336,
+            "height": 3504,
+            "request_size": "2336x3504",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 3200,
+            "height": 2560,
+            "request_size": "3200x2560",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 2560,
+            "height": 3200,
+            "request_size": "2560x3200",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:1",
+            "width": 3840,
+            "height": 1920,
+            "request_size": "3840x1920",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:2",
+            "width": 1920,
+            "height": 3840,
+            "request_size": "1920x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 3808,
+            "height": 1632,
+            "request_size": "3808x1632",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:21",
+            "width": 1632,
+            "height": 3808,
+            "request_size": "1632x3808",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:1",
+            "width": 3840,
+            "height": 1280,
+            "request_size": "3840x1280",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:3",
+            "width": 1280,
+            "height": 3840,
+            "request_size": "1280x3840",
+            "source": "derived",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "按照 OpenAI 官方 Images 接口参数配置。普通响应包含 created、data[].b64_json，并可能包含 size、quality、background、output_format 和 usage。stream=true 时按 SSE 事件处理。",
+      "supported_ratios": null,
+      "default_ratio": null,
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": null,
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 16
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "Nano Banana 2",
+      "display_name": "Nano Banana 2",
+      "model_type": "image",
+      "image_capabilities": {
+        "protocol": "gemini",
+        "generation_endpoint": "/v1beta/models/Nano%20Banana%202:generateContent",
+        "size_field": "generationConfig.imageConfig.imageSize",
+        "edit_endpoint": "/v1beta/models/Nano%20Banana%202:generateContent",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1152,
+            "height": 928,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1200,
+            "height": 896,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1264,
+            "height": 848,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1376,
+            "height": 768,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1584,
+            "height": 672,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 768,
+            "height": 1376,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 928,
+            "height": 1152,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 896,
+            "height": 1200,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 848,
+            "height": 1264,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:4",
+            "width": 512,
+            "height": 2048,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:1",
+            "width": 2048,
+            "height": 512,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:8",
+            "width": 384,
+            "height": 3072,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "8:1",
+            "width": 3072,
+            "height": 384,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2304,
+            "height": 1856,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2400,
+            "height": 1792,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2528,
+            "height": 1696,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2752,
+            "height": 1536,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3168,
+            "height": 1344,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1536,
+            "height": 2752,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1856,
+            "height": 2304,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1792,
+            "height": 2400,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1696,
+            "height": 2528,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:4",
+            "width": 1024,
+            "height": 4096,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:1",
+            "width": 4096,
+            "height": 1024,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:8",
+            "width": 768,
+            "height": 6144,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "8:1",
+            "width": 6144,
+            "height": 768,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 4096,
+            "height": 4096,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 4608,
+            "height": 3712,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 4800,
+            "height": 3584,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 5056,
+            "height": 3392,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 5504,
+            "height": 3072,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 6336,
+            "height": 2688,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 3072,
+            "height": 5504,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 3712,
+            "height": 4608,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 3584,
+            "height": 4800,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 3392,
+            "height": 5056,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:4",
+            "width": 2048,
+            "height": 8192,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:1",
+            "width": 8192,
+            "height": 2048,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:8",
+            "width": 1536,
+            "height": 12288,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "8:1",
+            "width": 12288,
+            "height": 1536,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "使用 Gemini 原生 generateContent 协议。URL 中使用本站完整模型编码并做 URL 编码，generationConfig.imageConfig 设置比例和分辨率。\n输入图片使用 contents[].parts[].inlineData 或 fileData，单次合计最多 14 张。多轮编辑保留完整 content、Part 顺序与 thoughtSignature。\n响应遍历 candidates[].content.parts[]，图片读取 inlineData.data，按 inlineData.mimeType 解码保存，同时处理 text、finishReason 与 promptFeedback。官方生成图片带 SynthID 水印。\n官方基础型号另提供 512 分辨率，本站当前列出的上架档位为 1K、2K、4K。",
+      "supported_ratios": [
+        "1:1",
+        "5:4",
+        "4:3",
+        "3:2",
+        "16:9",
+        "21:9",
+        "9:16",
+        "4:5",
+        "3:4",
+        "2:3",
+        "1:4",
+        "4:1",
+        "1:8",
+        "8:1"
+      ],
+      "default_ratio": "1:1",
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": "1K",
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 14
+        },
+        "videos": {
+          "min": 0,
+          "max": null
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "Nano Banana 2.1",
+      "display_name": "Nano Banana 2.1",
+      "model_type": "image",
+      "image_capabilities": {
+        "protocol": "gemini",
+        "generation_endpoint": "/v1beta/models/Nano%20Banana%202.1:generateContent",
+        "size_field": "generationConfig.imageConfig.imageSize",
+        "edit_endpoint": "/v1beta/models/Nano%20Banana%202.1:generateContent",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1152,
+            "height": 928,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1200,
+            "height": 896,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1264,
+            "height": 848,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1376,
+            "height": 768,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1584,
+            "height": 672,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 768,
+            "height": 1376,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 928,
+            "height": 1152,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 896,
+            "height": 1200,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 848,
+            "height": 1264,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:4",
+            "width": 512,
+            "height": 2048,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:1",
+            "width": 2048,
+            "height": 512,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "1:8",
+            "width": 384,
+            "height": 3072,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "8:1",
+            "width": 3072,
+            "height": 384,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2304,
+            "height": 1856,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2400,
+            "height": 1792,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2528,
+            "height": 1696,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2752,
+            "height": 1536,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3168,
+            "height": 1344,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1536,
+            "height": 2752,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1856,
+            "height": 2304,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1792,
+            "height": 2400,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1696,
+            "height": 2528,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:4",
+            "width": 1024,
+            "height": 4096,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:1",
+            "width": 4096,
+            "height": 1024,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:8",
+            "width": 768,
+            "height": 6144,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "8:1",
+            "width": 6144,
+            "height": 768,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 4096,
+            "height": 4096,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 4608,
+            "height": 3712,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 4800,
+            "height": 3584,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 5056,
+            "height": 3392,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 5504,
+            "height": 3072,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 6336,
+            "height": 2688,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 3072,
+            "height": 5504,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 3712,
+            "height": 4608,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 3584,
+            "height": 4800,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 3392,
+            "height": 5056,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:4",
+            "width": 2048,
+            "height": 8192,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:1",
+            "width": 8192,
+            "height": 2048,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:8",
+            "width": 1536,
+            "height": 12288,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "8:1",
+            "width": 12288,
+            "height": 1536,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "使用 Gemini 原生 generateContent 协议。URL 中使用本站完整模型编码并做 URL 编码，generationConfig.imageConfig 设置比例和分辨率。\n输入图片使用 contents[].parts[].inlineData 或 fileData，单次合计最多 14 张。多轮编辑保留完整 content、Part 顺序与 thoughtSignature。\n响应遍历 candidates[].content.parts[]，图片读取 inlineData.data，按 inlineData.mimeType 解码保存，同时处理 text、finishReason 与 promptFeedback。官方生成图片带 SynthID 水印。",
+      "supported_ratios": [
+        "1:1",
+        "5:4",
+        "4:3",
+        "3:2",
+        "16:9",
+        "21:9",
+        "9:16",
+        "4:5",
+        "3:4",
+        "2:3",
+        "1:4",
+        "4:1",
+        "1:8",
+        "8:1"
+      ],
+      "default_ratio": "1:1",
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": "1K",
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 14
+        },
+        "videos": {
+          "min": 0,
+          "max": null
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
+    },
+    {
+      "model_name": "Nano Banana Pro",
+      "display_name": "Nano Banana Pro",
+      "model_type": "image",
+      "image_capabilities": {
+        "protocol": "gemini",
+        "generation_endpoint": "/v1beta/models/Nano%20Banana%20Pro:generateContent",
+        "size_field": "generationConfig.imageConfig.imageSize",
+        "edit_endpoint": "/v1beta/models/Nano%20Banana%20Pro:generateContent",
+        "size_presets": [
+          {
+            "resolution": "1K",
+            "ratio": "1:1",
+            "width": 1024,
+            "height": 1024,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "5:4",
+            "width": 1152,
+            "height": 928,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:3",
+            "width": 1200,
+            "height": 896,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:2",
+            "width": 1264,
+            "height": 848,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "16:9",
+            "width": 1376,
+            "height": 768,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "21:9",
+            "width": 1584,
+            "height": 672,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "9:16",
+            "width": 768,
+            "height": 1376,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "4:5",
+            "width": 928,
+            "height": 1152,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "3:4",
+            "width": 896,
+            "height": 1200,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "1K",
+            "ratio": "2:3",
+            "width": 848,
+            "height": 1264,
+            "request_size": "1K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "1:1",
+            "width": 2048,
+            "height": 2048,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "5:4",
+            "width": 2304,
+            "height": 1856,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:3",
+            "width": 2400,
+            "height": 1792,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:2",
+            "width": 2528,
+            "height": 1696,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "16:9",
+            "width": 2752,
+            "height": 1536,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "21:9",
+            "width": 3168,
+            "height": 1344,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "9:16",
+            "width": 1536,
+            "height": 2752,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "4:5",
+            "width": 1856,
+            "height": 2304,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "3:4",
+            "width": 1792,
+            "height": 2400,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "2K",
+            "ratio": "2:3",
+            "width": 1696,
+            "height": 2528,
+            "request_size": "2K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "1:1",
+            "width": 4096,
+            "height": 4096,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "5:4",
+            "width": 4608,
+            "height": 3712,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:3",
+            "width": 4800,
+            "height": 3584,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:2",
+            "width": 5056,
+            "height": 3392,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "16:9",
+            "width": 5504,
+            "height": 3072,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "21:9",
+            "width": 6336,
+            "height": 2688,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "9:16",
+            "width": 3072,
+            "height": 5504,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "4:5",
+            "width": 3712,
+            "height": 4608,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "3:4",
+            "width": 3584,
+            "height": 4800,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          },
+          {
+            "resolution": "4K",
+            "ratio": "2:3",
+            "width": 3392,
+            "height": 5056,
+            "request_size": "4K",
+            "source": "official",
+            "tested_model": null,
+            "tested_at": null
+          }
+        ]
+      },
+      "notes": "使用 Gemini 原生 generateContent 协议。URL 中使用本站完整模型编码并做 URL 编码，generationConfig.imageConfig 设置比例和分辨率。\n输入图片使用 contents[].parts[].inlineData 或 fileData，单次合计最多 14 张。多轮编辑保留完整 content、Part 顺序与 thoughtSignature。\n响应遍历 candidates[].content.parts[]，图片读取 inlineData.data，按 inlineData.mimeType 解码保存，同时处理 text、finishReason 与 promptFeedback。官方生成图片带 SynthID 水印。",
+      "supported_ratios": [
+        "1:1",
+        "5:4",
+        "4:3",
+        "3:2",
+        "16:9",
+        "21:9",
+        "9:16",
+        "4:5",
+        "3:4",
+        "2:3"
+      ],
+      "default_ratio": "1:1",
+      "supported_resolutions": [
+        "1K",
+        "2K",
+        "4K"
+      ],
+      "default_resolution": "1K",
+      "duration": {
+        "min_seconds": null,
+        "max_seconds": null,
+        "default_seconds": null
+      },
+      "reference_limits": {
+        "images": {
+          "min": 0,
+          "max": 14
+        },
+        "videos": {
+          "min": 0,
+          "max": 0
+        },
+        "audios": {
+          "min": 0,
+          "max": 0
+        }
+      },
+      "modes": {
+        "text_to_image": true,
+        "image_to_image": true,
+        "image_edit": true
+      },
+      "reference_video_rules": {
+        "max_total_reference_seconds": null,
+        "max_combined_seconds": null,
+        "sum_reference_durations": null,
+        "notes": ""
+      }
     }
   ]
 }

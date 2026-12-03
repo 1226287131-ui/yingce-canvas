@@ -85,7 +85,7 @@ export function mergeFetchedChannelModelCosts(channel: ModelChannel, catalog: Ch
     const next: ChannelModelCost[] = [];
     for (const item of catalog) {
         const existing = existingByModel.get(item.id);
-        if (isKKAPIBaseURL(channel.baseUrl) && item.configurationSource === "kk-api" && ["kk-api-video", "kk-api-minimax-h3", "kk-api-seedream"].includes(item.protocol || "") && item.capabilityConfig && (item.modelType === "image" || item.modelType === "video")) {
+        if (isKKAPIBaseURL(channel.baseUrl) && item.configurationSource === "kk-api" && ["kk-api-video", "kk-api-minimax-h3", "kk-api-seedream", "openai-image", "gemini-image"].includes(item.protocol || "") && item.capabilityConfig && (item.modelType === "image" || item.modelType === "video")) {
             next.push({
                 billingMode: "fixed_request",
                 unitPriceMicrocredits: 0,

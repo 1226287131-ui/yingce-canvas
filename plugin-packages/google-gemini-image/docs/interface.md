@@ -95,7 +95,7 @@ imageSize 只映射 1K/2K/4K；未知质量值（如视频清晰度 720）必须
   "apiVersion": "yingce.plugin/v2",
   "id": "google-gemini-image",
   "name": "Google Gemini Image",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "author": "Google / 影策",
   "description": "Google Gemini Image 独立请求协议插件。",
   "documentation": "<当前插件的完整 documentation，由 README.md 与 docs/interface.md 拼接而成；为避免 JSON 递归，此处不重复展开正文。>",
@@ -151,7 +151,11 @@ imageSize 只映射 1K/2K/4K；未知质量值（如视频清晰度 720）必须
               "5:4",
               "9:16",
               "16:9",
-              "21:9"
+              "21:9",
+              "1:4",
+              "4:1",
+              "1:8",
+              "8:1"
             ],
             "default": "1:1"
           },

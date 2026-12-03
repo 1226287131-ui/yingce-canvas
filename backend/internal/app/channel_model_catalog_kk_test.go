@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
@@ -42,7 +43,10 @@ func TestKKAPIBaseURL(t *testing.T) {
 
 func TestKKAPIAllDocumentedModelsConfigure(t *testing.T) {
 	document := kkAPITestDocument(t)
-	service := &Service{}
+	service := kkAPITestService(t)
+	if len(document.Data) != 30 {
+		t.Fatalf("documented model count = %d", len(document.Data))
+	}
 	for _, entry := range document.Data {
 		t.Run(entry.Name, func(t *testing.T) {
 			catalog := service.applyKKAPIModelCatalog([]ChannelModelCatalogItem{{ID: entry.Name}}, document.Data)
@@ -58,6 +62,117 @@ func TestKKAPIAllDocumentedModelsConfigure(t *testing.T) {
 	if len(catalog) != 2 || catalog[0].ID != "seedream 5.5" || catalog[0].Protocol != "kk-api-seedream" || catalog[1].Protocol != "" || catalog[1].ConfigurationNotice == "" {
 		t.Fatalf("available-model intersection or exact SKU matching failed: %#v", catalog)
 	}
+}
+
+func kkAPITestService(t *testing.T) *Service {
+	t.Helper()
+	registry, err := protocol.NewRegistry()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"kk-api", "openai-images", "google-gemini-image"} {
+		data, err := os.ReadFile(filepath.Join("..", "..", "..", "plugin-packages", name+".yingce-plugin"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		pkg, err := protocol.ParsePluginPackage(data)
+		if err != nil {
+			t.Fatal(err)
+		}
+		adapters, err := protocol.LoadInstalledProviders(pkg.ManifestRaw, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, adapter := range adapters {
+			if err := registry.Register(adapter); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	return &Service{pluginRuntime: &pluginRuntime{registry: registry}}
+}
+
+func TestKKAPIImageDocumentedSizesReachRequests(t *testing.T) {
+	service := kkAPITestService(t)
+	for _, entry := range kkAPITestDocument(t).Data {
+		if entry.ModelType != "image" {
+			continue
+		}
+		t.Run(entry.Name, func(t *testing.T) {
+			item := service.applyKKAPIModelCatalog([]ChannelModelCatalogItem{{ID: entry.Name}}, []kkAPIModel{entry})[0]
+			if item.CapabilityConfig == nil {
+				t.Fatalf("model not configured: %#v", item)
+			}
+			profile := item.CapabilityConfig.Image
+			if len(profile.Size.Presets) != len(entry.Image.Presets) {
+				t.Fatalf("documented sizes filtered: %d / %d", len(profile.Size.Presets), len(entry.Image.Presets))
+			}
+			if strings.HasPrefix(entry.Name, "gpt-image-") && (item.Protocol != "openai-image" || len(profile.Size.Values) != 15 || len(profile.Size.Presets) != 45 || !containsCapabilityString(profile.Resolution.Values, "4k")) {
+				t.Fatalf("GPT ratio or 4K capability lost: %#v", profile)
+			}
+			for _, preset := range profile.Size.Presets {
+				config := map[string]any{
+					"interfaceType": item.Protocol, "model": entry.Name,
+					"baseUrl": "https://api.kkone.vip/v1", "size": preset.Ratio,
+					"imageResolution": preset.Tier, "count": "1", "capabilityConfig": item.CapabilityConfig,
+				}
+				input := map[string]any{"mode": "image", "prompt": "cup", "config": config}
+				for attempt := 0; attempt < 2; attempt++ {
+					if err := service.ValidateTaskCapability(input); err != nil {
+						t.Fatalf("%s/%s admission attempt %d: %v", preset.Tier, preset.Ratio, attempt, err)
+					}
+				}
+				encoded, _ := json.Marshal(input)
+				var resolved canvasGenerationInput
+				if err := json.Unmarshal(encoded, &resolved); err != nil {
+					t.Fatal(err)
+				}
+				adapter, _ := service.protocolRegistry().Resolve(item.Protocol)
+				spec, err := adapter.BuildCreate(context.Background(), protocol.RequestContext{BaseURL: resolved.Config.BaseURL, Request: protocolRequestFromInput(resolved)})
+				if err != nil {
+					t.Fatal(err)
+				}
+				bodyBytes, _ := json.Marshal(spec.Body)
+				var body map[string]any
+				if err := json.Unmarshal(bodyBytes, &body); err != nil {
+					t.Fatal(err)
+				}
+				if item.Protocol == "gemini-image" {
+					imageConfig := body["generationConfig"].(map[string]any)["imageConfig"].(map[string]any)
+					if imageConfig["aspectRatio"] != preset.Ratio || imageConfig["imageSize"] != strings.ToUpper(preset.Tier) || spec.Path != entry.Image.Endpoint {
+						t.Fatalf("Gemini request differs from document: %s %#v", spec.Path, imageConfig)
+					}
+				} else if body["size"] != preset.Size {
+					t.Fatalf("%s/%s expected %s, got %#v", preset.Tier, preset.Ratio, preset.Size, body)
+				}
+			}
+		})
+	}
+}
+
+func TestKKAPIImageSummaryAndIncompleteTable(t *testing.T) {
+	for _, entry := range kkAPITestDocument(t).Data {
+		if entry.Name != "gpt-image-2.6-sunburst" {
+			continue
+		}
+		entry.Ratios, entry.Resolutions = []string{"16:9"}, []string{"4K"}
+		_, capability, err := kkAPIImageCapability(entry)
+		if err != nil || len(capability.Image.Size.Presets) != 1 || capability.Image.Size.Default != "16:9" || capability.Image.Resolution.Default != "4k" {
+			t.Fatalf("explicit summary not respected: %#v, %v", capability, err)
+		}
+		entry.Ratios = []string{"7:5"}
+		if _, _, err := kkAPIImageCapability(entry); err == nil {
+			t.Fatal("empty selectable table silently became defaults")
+		}
+		entry.Ratios = nil
+		entry.Image.Presets[0].Ratio = "invalid"
+		entry.Resolutions = nil
+		if _, _, err := kkAPIImageCapability(entry); err == nil {
+			t.Fatal("invalid ratio accepted")
+		}
+		return
+	}
+	t.Fatal("GPT 2.6 fixture missing")
 }
 
 func TestKKAPISpecialVideoCapabilities(t *testing.T) {

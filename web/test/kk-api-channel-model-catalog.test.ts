@@ -1,4 +1,9 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import axios from "axios";
+import { ImageParameterFields } from "../src/components/image-parameter-fields";
+import document from "../../backend/internal/app/testdata/kk_api_models.json";
 import { isKKAPIBaseURL, KK_API_BASE_URL, mergeFetchedChannelModelCosts, sanitizeChannelModelCatalogItem, type ChannelModelCatalogItem } from "../src/lib/channel-model-catalog";
 import { defaultModelCapabilityConfig, modelCapabilityConfigFor, videoDurationAllowed } from "../src/lib/model-capabilities";
 import { imageParameterRequest } from "../src/lib/image-parameters";
@@ -6,6 +11,7 @@ import { resolveModelGenerationDefaults } from "../src/lib/model-selection";
 import { assertVideoCapability } from "../src/services/api/video-validation";
 import { createVideoGenerationTask } from "../src/services/api/video";
 import { requestEdit, requestGeneration } from "../src/services/api/image";
+import { resolveImageRequestSize } from "../src/services/api/image-validation";
 import { http } from "../src/services/api/request";
 import { createModelChannel, defaultConfig, encodeChannelModel, resolveModelRequestConfig } from "../src/stores/use-config-store";
 
@@ -24,6 +30,62 @@ function videoCatalog(): ChannelModelCatalogItem {
 }
 
 describe("KK API automatic model setup", () => {
+    test("replaces old Seedream limits with documented GPT and Banana image controls", async () => {
+        for (const name of ["gpt-image-2.6-sunburst", "Nano Banana 2", "Nano Banana Pro"]) {
+            const entry = document.data.find((item) => item.model_name === name)!;
+            const protocol = name.startsWith("gpt-") ? "openai-image" : "gemini-image";
+            const capabilityConfig = defaultModelCapabilityConfig(protocol, name);
+            const image = capabilityConfig.image!;
+            const presets = entry.image_capabilities!.size_presets;
+            const ratios = [...new Set(presets.map((p) => p.ratio))];
+            const resolutions = [...new Set(presets.map((p) => p.resolution.toLowerCase()))];
+            image.size = { parameter: "aspect_ratio", values: ratios, default: "1:1", allowCustom: false, defaultTier: "1k", presets: presets.map((p) => ({ tier: p.resolution.toLowerCase(), ratio: p.ratio, size: `${p.width}x${p.height}`, width: p.width, height: p.height })) };
+            image.resolution = { supported: true, values: resolutions, default: "1k" };
+            image.parameters = [
+                { name: "size", label: "画幅比例", type: "string", binding: "aspectRatio", encoding: protocol === "openai-image" ? "pixels" : "ratio", values: ratios, default: "1:1" },
+                { name: "imageResolution", label: "分辨率", type: "string", binding: "resolution", values: resolutions, default: "1k" },
+            ];
+            const item = sanitizeChannelModelCatalogItem({ id: name, modelType: "image", protocol, configurationSource: "kk-api", capabilityConfig })!;
+            const channel = createModelChannel({ id: "kk-images", baseUrl: KK_API_BASE_URL, apiKey: "synthetic-key", models: [name], modelCosts: [{ model: name, capability: "image", protocol: "kk-api-seedream", billingMode: "fixed_request", unitPriceMicrocredits: 9, capabilityConfig: defaultModelCapabilityConfig("kk-api-seedream", name) }] });
+            channel.modelCosts = mergeFetchedChannelModelCosts(channel, [item]);
+            expect(channel.modelCosts[0]!.protocol).toBe(protocol);
+            expect(channel.modelCosts[0]!.unitPriceMicrocredits).toBe(9);
+            const config = { ...defaultConfig, channels: [channel], model: encodeChannelModel(channel.id, name), size: "16:9", imageResolution: "4k" };
+            const profile = modelCapabilityConfigFor(config, config.model).image!;
+            expect(profile.size.presets).toHaveLength(presets.length);
+            expect(profile.size.values).toEqual(ratios);
+            expect(profile.resolution.values).toEqual(["1k", "2k", "4k"]);
+            expect(imageParameterRequest(profile, config, true)).toMatchObject({ size: "16:9", imageResolution: "4k" });
+            for (const preset of presets) {
+                expect(resolveImageRequestSize(profile, preset.resolution.toLowerCase(), preset.ratio)).toEqual(protocol === "openai-image" ? { parameter: "size", value: preset.request_size } : { parameter: "aspect_ratio", value: preset.ratio });
+            }
+            const markup = renderToStaticMarkup(createElement(ImageParameterFields, { profile, config, onChange: () => {} }));
+            for (const ratio of ratios) expect(markup).toContain(`>${ratio}<`);
+            expect(markup).toContain(">4K<");
+            const response = protocol === "gemini-image" ? { candidates: [{ content: { parts: [{ inlineData: { mimeType: "image/png", data: "aGVsbG8=" } }] } }] } : { data: [{ url: "https://cdn.example/out.png" }] };
+            const send = spyOn(axios, "request").mockResolvedValue({ data: response });
+            spies.push(send);
+            try {
+                await requestGeneration(config, "cup");
+                await requestEdit(config, "cup", [{ id: "ref", name: "ref.png", dataUrl: "data:image/png;base64,aGVsbG8=" }]);
+                for (const [request] of send.mock.calls) {
+                    if (protocol === "gemini-image") {
+                        const body = request!.data as { generationConfig: { imageConfig: { aspectRatio: string; imageSize: string } } };
+                        expect(body.generationConfig.imageConfig).toEqual({ aspectRatio: "16:9", imageSize: "4K" });
+                        expect(new Headers(request!.headers as Record<string, string>).get("X-Canvas-Upstream-URL")).toBe(`https://api.kkone.vip/v1beta/models/${encodeURIComponent(name)}:generateContent`);
+                    } else {
+                        const body = request!.data;
+                        const expectedSize = presets.find((p) => p.resolution === "4K" && p.ratio === "16:9")!.request_size;
+                        expect(body instanceof FormData ? body.get("size") : body.size).toBe(expectedSize);
+                    }
+                }
+                expect(send).toHaveBeenCalledTimes(2);
+            } finally {
+                send.mockRestore();
+            }
+        }
+    });
+
     test("recognizes only the documented HTTPS gateway", () => {
         expect(isKKAPIBaseURL(KK_API_BASE_URL)).toBe(true);
         expect(isKKAPIBaseURL("https://API.KKONE.VIP/v1/")).toBe(true);
