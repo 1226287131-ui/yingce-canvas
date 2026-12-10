@@ -100,6 +100,23 @@ describe("user API credentials across Agent and ordinary task admission", () => 
         expect(await restoreAgentRequestModels(request, undefined, changed)).toBe(request);
     });
 
+    it("preserves and restores a full multi-capability catalog above the former 128 KiB request limit", async () => {
+        const config = fixture();
+        const text = config.channels[0];
+        text.models = Array.from({ length: 125 }, (_, index) => `my-text-${index}`);
+        text.modelCosts = text.models.map((model) => ({ ...text.modelCosts![0], model }));
+        config.model = encodeChannelModel(text.id, text.models[0]);
+        const snapshot = agentCustomModels(config);
+        const request: CreateAgentRunInput = { canvasId: "canvas", prompt: "你好", customModelId: config.model, idempotencyKey: "large-catalog-retry" };
+        const bytes = new TextEncoder().encode(JSON.stringify({ ...request, customModels: snapshot })).length;
+        expect(snapshot).toHaveLength(128);
+        expect(new Set(snapshot.map((entry) => entry.capability))).toEqual(new Set(["text", "image", "video", "audio"]));
+        expect(bytes).toBeGreaterThan(128 << 10);
+        expect(bytes).toBeLessThan(20 << 20);
+        const fingerprint = await agentRequestFingerprint(snapshot);
+        expect((await restoreAgentRequestModels(request, fingerprint, config)).customModels).toEqual(snapshot);
+    });
+
     it("keeps capabilities bound to the selected channel when model names overlap", () => {
         const first = defaultModelCapabilityConfig("chat-completion", "shared-model");
         const second = defaultModelCapabilityConfig("chat-completion", "shared-model");

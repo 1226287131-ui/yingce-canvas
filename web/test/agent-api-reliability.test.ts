@@ -174,14 +174,14 @@ describe("Agent admission replay and durable pending records", () => {
         expect(bodies).toEqual([input, input, input]);
     });
 
-    it("limits transport failures to three attempts, but never retries admission rejection", async () => {
+    it.each([400, 413])("limits transport failures to three attempts and stops on admission rejection %s", async (status) => {
         let attempts = 0;
         transport.http.post = async () => { attempts++; throw { retryable: true }; };
         await expect(api.sendAgentMessage("parent", input)).rejects.toMatchObject({ retryable: true });
         expect(attempts).toBe(3);
         attempts = 0;
-        transport.http.post = async () => { attempts++; throw { status: 400, retryable: false }; };
-        await expect(api.createAgentRun(input)).rejects.toMatchObject({ status: 400 });
+        transport.http.post = async () => { attempts++; throw { status, retryable: false }; };
+        await expect(api.createAgentRun(input)).rejects.toMatchObject({ status });
         expect(attempts).toBe(1);
     });
 

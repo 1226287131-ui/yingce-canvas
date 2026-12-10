@@ -117,6 +117,44 @@ func TestCloudAgentCustomSnapshotIsProtectedAndRecoverable(t *testing.T) {
 	}
 }
 
+func TestCloudAgentCustomDocumentCatalogIsRecoverable(t *testing.T) {
+	t.Setenv("CANVAS_ALLOWED_PRIVATE_UPSTREAM_HOSTS", "127.0.0.1")
+	s, db, _, _ := creationTestService(t)
+	s.legacyCloudAgentRootTask = false
+	if err := db.Create(&model.CanvasProject{ID: "agent-canvas", UserID: "user", PayloadJSON: `{"nodes":[]}`}).Error; err != nil {
+		t.Fatal(err)
+	}
+	req := agentCustomTestRequest("http://127.0.0.1:12345/v1")
+	catalogService := kkAPITestService(t)
+	for _, documented := range kkAPITestDocument(t).Data {
+		item := catalogService.applyKKAPIModelCatalog([]ChannelModelCatalogItem{{ID: documented.Name}}, []kkAPIModel{documented})[0]
+		req.CustomModels = append(req.CustomModels, CloudAgentCustomModel{
+			ID: "customer::" + item.ID, Name: item.ID, Capability: item.ModelType,
+			Config: map[string]any{
+				"baseUrl": "http://127.0.0.1:12345/v1", "apiKey": "customer-test-key", "model": item.ID,
+				"interfaceType": item.Protocol, "apiFormat": "openai", "capabilityConfig": item.CapabilityConfig,
+			},
+		})
+	}
+	body, err := json.Marshal(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("documented Agent catalog: models=%d requestBytes=%d", len(req.CustomModels), len(body))
+	run, err := s.CreateCloudAgentRun("user", req, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, state := decodeCloudAgentCompactionState(t, s, run.ID)
+	if len(state.Request.CustomModels) != len(req.CustomModels) {
+		t.Fatal("admission lost catalog entries")
+	}
+	if err := validateCloudAgentRequest(&state.Request, true); err != nil {
+		t.Fatalf("documented catalog cannot recover: %v", err)
+	}
+	assertAgentCustomSecretsAbsent(t, state.Canonical, "customer-test-key", "customer-header-secret")
+}
+
 func TestCloudAgentCustomSnapshotRejectsInvalidSelections(t *testing.T) {
 	t.Setenv("CANVAS_ALLOWED_PRIVATE_UPSTREAM_HOSTS", "127.0.0.1")
 	for _, test := range []struct {

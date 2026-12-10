@@ -97,6 +97,7 @@ describe("Agent error semantics", () => {
     it("distinguishes confirmed server failures from missing responses", () => {
         expect(agentSubmissionErrorTitle(new ApiError("系统处理失败", { status: 500 }), false)).toBe("服务端已返回错误；重试将核对原请求，不重复创建");
         expect(agentSubmissionErrorTitle(new ApiError("参数错误", { status: 400 }), false)).toBe("请求已被服务端拒绝");
+        expect(agentSubmissionErrorTitle(new ApiError("请求超过 20 MiB 上限", { status: 413 }), false)).toBe("画布助手请求内容过大");
         expect(agentSubmissionErrorTitle(new TypeError("network failed"), false, false)).toBe("消息尚未发送，输入已保留");
         expect(agentSubmissionErrorTitle(new TypeError("network failed"), false)).toBe("未收到服务端确认；重试将核对原请求，不重复创建");
         expect(agentSubmissionErrorTitle(undefined, true)).toBe("运行已接收，但本地提交记录清理失败");

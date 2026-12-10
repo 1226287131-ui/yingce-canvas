@@ -16,6 +16,12 @@ import (
 	"yingce/backend/internal/service"
 )
 
+// Admission includes up to 128 custom models, each with a 128 KiB config.
+// Reserve space for the catalog metadata, prompt and JSON encoding overhead.
+const agentRunRequestBodyLimit = 20 << 20
+
+const agentRunRequestTooLargeMessage = "画布助手请求超过 20 MiB 上限，请减少个人渠道中启用的模型或精简模型配置后重试"
+
 // Agent orchestration is durable; the browser stream never drives execution.
 func RegisterAgentRoutes(r *gin.RouterGroup, svc *service.Service) {
 	r.GET("/agent/capabilities", func(c *gin.Context) {
@@ -125,15 +131,25 @@ func RegisterAgentRoutes(r *gin.RouterGroup, svc *service.Service) {
 		if !available || !enforceRateLimit(c, "tasks:"+user.ID, policy.Request.TaskCreatePerMinute, time.Minute) {
 			return
 		}
-		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 128<<10)
+		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, agentRunRequestBodyLimit)
 		var req service.CloudAgentRequest
 		decoder := json.NewDecoder(c.Request.Body)
 		decoder.DisallowUnknownFields()
 		if err := decoder.Decode(&req); err != nil {
+			var tooLarge *http.MaxBytesError
+			if errors.As(err, &tooLarge) {
+				fail(c, http.StatusRequestEntityTooLarge, errors.New(agentRunRequestTooLargeMessage))
+				return
+			}
 			fail(c, http.StatusBadRequest, err)
 			return
 		}
 		if err := decoder.Decode(&struct{}{}); err != io.EOF {
+			var tooLarge *http.MaxBytesError
+			if errors.As(err, &tooLarge) {
+				fail(c, http.StatusRequestEntityTooLarge, errors.New(agentRunRequestTooLargeMessage))
+				return
+			}
 			fail(c, http.StatusBadRequest, errors.New("请求必须只包含一个 JSON 对象"))
 			return
 		}

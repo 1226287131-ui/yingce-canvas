@@ -756,7 +756,7 @@ export function CanvasCloudAgentPanel({ canvasId, domainProjectId, nodeCount, se
             if (!accepted) {
                 setPrompt(value);
                 const status = (cause as { status?: number }).status;
-                if ((cause as { reason?: string }).reason === "canvas_agent_busy" || (status && [400, 401, 403, 404, 422].includes(status))) {
+                if ((cause as { reason?: string }).reason === "canvas_agent_busy" || (status && [400, 401, 403, 404, 413, 422].includes(status))) {
                     // These admission responses explicitly rejected the write.
                     // Transport errors and conflicts retain the pending identity.
                     try {

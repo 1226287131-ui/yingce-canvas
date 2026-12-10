@@ -21,7 +21,7 @@ import { agentSubmissionErrorTitle } from ${sourcePath("lib/canvas/agent-error-p
 import { ApiError } from ${sourcePath("services/api/request.ts")};
 import { CanvasSyncPendingError } from ${sourcePath("lib/canvas/sync-recovery.ts")};
 
-export function fixture() {
+export function fixture(status = 400) {
     let messages = [];
     let prompt = "";
     let busy = false;
@@ -63,14 +63,14 @@ export function fixture() {
     const cloudAgentConversationTitle = () => "Conversation";
     const createAgentRun = async (request) => {
         requestKeys.push(request.idempotencyKey);
-        throw new ApiError("自定义模型上游地址不可用或不允许访问", { status: 400 });
+        throw new ApiError("自定义模型上游地址不可用或不允许访问", { status });
     };
     ${source.slice(start, end)}
     return { submit, requestKeys, messages: () => messages, prompt: () => prompt, busy: () => busy };
 }
 `);
 const { fixture } = await import(modulePath) as {
-    fixture: () => {
+    fixture: (status?: number) => {
         submit: (prompt: string) => Promise<void>;
         requestKeys: string[];
         messages: () => CloudAgentChatMessage[];
@@ -80,8 +80,8 @@ const { fixture } = await import(modulePath) as {
 };
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-test("each rejected submission in one conversation keeps its own visible error", async () => {
-    const state = fixture();
+test.each([400, 413])("each rejected submission %s clears its pending identity and keeps its own visible error", async (status) => {
+    const state = fixture(status);
     await state.submit("你好");
     await state.submit("你好");
 
@@ -91,7 +91,7 @@ test("each rejected submission in one conversation keeps its own visible error",
     expect(state.messages().filter((item) => item.role === "error")).toEqual(state.requestKeys.map((key) => ({
         id: `submit-error-${key}`,
         role: "error",
-        title: "请求已被服务端拒绝",
+        title: status === 413 ? "画布助手请求内容过大" : "请求已被服务端拒绝",
         text: "自定义模型上游地址不可用或不允许访问",
     })));
     expect(state.prompt()).toBe("你好");
