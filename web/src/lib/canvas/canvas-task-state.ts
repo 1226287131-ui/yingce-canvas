@@ -2,6 +2,17 @@ import type { CanvasNodeData, CanvasNodeMetadata } from "@/types/canvas";
 import type { GenerationTask } from "@/services/api/task-center";
 import { batchOutputResultPending } from "@/lib/canvas/canvas-batch-references";
 
+/** A retry action should replay an already-successful result before considering paid generation. */
+export function shouldRestoreCompletedCanvasTask(node: CanvasNodeData, task: Pick<GenerationTask, "id" | "status">) {
+    return (
+        task.status === "succeeded" &&
+        node.metadata?.status === "error" &&
+        node.metadata.taskId === task.id &&
+        node.metadata.layerExtraction?.rejectedTaskId !== task.id &&
+        node.metadata.layerExtraction?.phase !== "background-removal-required"
+    );
+}
+
 /** 上游成功不能把旧提取图或尚未验收的去背景结果标成完成。 */
 export function canvasTaskBindingStatus(node: CanvasNodeData, task: Pick<GenerationTask, "id" | "status">): CanvasNodeMetadata["status"] {
     const extraction = node.metadata?.layerExtraction;

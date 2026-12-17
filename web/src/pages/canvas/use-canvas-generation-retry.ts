@@ -3,6 +3,7 @@ import { App } from "antd";
 
 import { buildNodeGenerationContext, hydrateNodeGenerationContext } from "@/components/canvas/canvas-node-generation";
 import { nodeGenerationPrompt } from "@/lib/canvas/generation-contract";
+import { shouldRestoreCompletedCanvasTask } from "@/lib/canvas/canvas-task-state";
 import { imageLayerProviderMetadata, layerDecompositionConfig, supportsExperimentalLayerExtraction, supportsLayerDecomposition } from "@/lib/canvas/canvas-image-layers";
 import { imageLayerOutputSize, imageLayerRemovalPrompt } from "@/lib/canvas/canvas-image-layer-plan";
 import { extractImageLayerFromSource } from "@/services/canvas-image-layer-source";
@@ -142,6 +143,17 @@ export function useCanvasGenerationRetry({
                     await applyGenerationTaskResult(node.id, sourceTask);
                 } catch (error) {
                     message.error(error instanceof Error ? error.message : "图层结果恢复失败");
+                }
+                return;
+            }
+            if (sourceTask && shouldRestoreCompletedCanvasTask(node, sourceTask)) {
+                const controller = startGenerationRequest(node.id, node.id, node.id);
+                try {
+                    await applyGenerationTaskResult(node.id, sourceTask);
+                } catch (error) {
+                    if (!controller.signal.aborted) message.error(error instanceof Error ? error.message : "生成结果恢复失败");
+                } finally {
+                    finishGenerationRequest(node.id, controller);
                 }
                 return;
             }

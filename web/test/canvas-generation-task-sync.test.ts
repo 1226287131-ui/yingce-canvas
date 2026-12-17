@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 
 import { applyGeneratedMediaResultMetadata, applyGenerationTaskResultToNodes, generationTaskOutputsApplied, shouldRecoverCanvasImageOutputs, videoMetadata } from "@/lib/canvas/canvas-generation-task-sync";
 import { commitCanvasGenerationResult } from "@/lib/canvas/canvas-generation-result";
-import { resetGenerationTaskMetadata } from "@/lib/canvas/canvas-task-state";
+import { resetGenerationTaskMetadata, shouldRestoreCompletedCanvasTask } from "@/lib/canvas/canvas-task-state";
 import { CanvasNodeType, type CanvasNodeData } from "@/types/canvas";
 import { useAssetStore, withAssetStorePersistenceSuppressed, type ImageAsset } from "@/stores/use-asset-store";
 
@@ -26,6 +26,14 @@ function videoNode(assetId: string, storageKey: string): CanvasNodeData {
 }
 
 describe("applyGeneratedMediaResultMetadata", () => {
+    test("重试节点时优先恢复同一成功任务的结果", () => {
+        const failedNode = { ...videoNode("", ""), metadata: { ...videoNode("", "").metadata, status: "error" as const, taskId: "task" } };
+        const task = { id: "task", type: "canvas_video", status: "succeeded" as const, prompt: "", attempts: 1, createdAt: "", updatedAt: "" };
+        expect(shouldRestoreCompletedCanvasTask(failedNode, task)).toBe(true);
+        expect(shouldRestoreCompletedCanvasTask(failedNode, { ...task, id: "different-task" })).toBe(false);
+        expect(shouldRestoreCompletedCanvasTask(failedNode, { ...task, status: "failed" })).toBe(false);
+        expect(shouldRestoreCompletedCanvasTask({ ...failedNode, metadata: { ...failedNode.metadata, layerExtraction: { phase: "background-removal-required" as const } } }, task)).toBe(false);
+    });
     test("旧 Midjourney 单图节点需要补齐结果，新堆叠与普通模型不重复恢复", () => {
         const old = { ...videoNode("asset", "resource:old"), type: CanvasNodeType.Image, metadata: { content: "/old.png", status: "success" as const, taskId: "task", producedModel: "CHANNEL::Midjourney v8.2 高速" } };
         const task = { id: "task", type: "canvas_image", status: "succeeded" as const, prompt: "", attempts: 1, createdAt: "", updatedAt: "", resultJson: JSON.stringify({ images: Array.from({ length: 4 }, () => ({ dataUrl: "/image.png" })) }) };

@@ -165,7 +165,7 @@ describe("Agent admission replay and durable pending records", () => {
         const mutable = { ...input };
         transport.http.post = async (_path: string, body: unknown, options: unknown) => {
             bodies.push(structuredClone(body));
-            expect(options).toEqual({ timeout: 15_000 });
+            expect(options).toEqual({ timeout: 60_000 });
             mutable.model = "changed";
             if (bodies.length < 3) throw { retryable: true };
             return { run: { id: "accepted" } };
