@@ -19,6 +19,7 @@ func (s *Service) initReadCaches() {
 		s.concurrencyReadCache = platform.NewBoundedReadCache[string, platform.RuntimeTaskPolicy](1, 1024, 1, 2*time.Second)
 		s.textReplayReadCache = platform.NewBoundedReadCache[textReplayCacheKey, *TextReplayResult](256, 8<<20, 8, 750*time.Millisecond)
 		s.routeVersionReadCache = platform.NewBoundedReadCache[string, int64](1, 1024, 1, 250*time.Millisecond)
+		s.kkAPIDocumentReadCache = platform.NewBoundedReadCache[string, kkAPIModelCatalog](1, 4<<20, 1, 30*time.Second)
 	})
 }
 

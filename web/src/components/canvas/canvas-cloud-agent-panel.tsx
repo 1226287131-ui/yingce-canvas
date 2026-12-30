@@ -64,6 +64,7 @@ import "./canvas-cloud-agent.css";
 import { appendAgentError, appendUniqueMessage, applyAgentEvent, positiveNumber, type ApprovalState } from "./canvas-cloud-agent-events";
 import { AgentContextRing, AgentConversation, AgentHeader, AgentHistory, AgentLauncher, ComposerControls } from "./canvas-cloud-agent-panel-parts";
 import { AgentConnectorsBar } from "./canvas-cloud-agent-connectors";
+import { refreshKKAPIModelCapabilities } from "@/services/kk-model-capability-sync";
 
 type CloudAgentPanelProps = {
     canvasId: string;
@@ -681,14 +682,16 @@ export function CanvasCloudAgentPanel({ canvasId, domainProjectId, nodeCount, se
                 if (selectedSkillIds.length && !capabilities.skills) throw new Error("当前后端尚未接入技能库");
                 await prepareCanvasForCloudAction(canvasId);
                 if (currentScope.current !== scope) return;
-                const customModels = agentCustomModels(config);
+                const latestConfig = await refreshKKAPIModelCapabilities(config);
+                if (currentScope.current !== scope) return;
+                const customModels = agentCustomModels(latestConfig);
                 const input = {
                     canvasId,
                     prompt: value,
                     reasoningMode,
                     profileRevision: profileView.revision,
                     model: modelOptionName(effectiveModel) || undefined,
-                    ...agentModelSelection(config, effectiveModel),
+                    ...agentModelSelection(latestConfig, effectiveModel),
                     ...(customModels.length ? { customModels } : {}),
                     skillIds: [...new Set([...selectedSkillIds, ...resolveSkillMentions(value, installedSkills).map((skill) => skill.skillId)])],
                     focusNodeIds: selectedNodeIds.length <= 8 ? selectedNodeIds : [],
@@ -709,7 +712,7 @@ export function CanvasCloudAgentPanel({ canvasId, domainProjectId, nodeCount, se
             }
             const submission = pendingSubmission.current!;
             submissionKey = submission.key;
-            const request = await restoreAgentRequestModels(submission.request!, submission.customModelsFingerprint, config);
+            const request = await restoreAgentRequestModels(submission.request!, submission.customModelsFingerprint, config, submission.customModelSnapshot);
             if (currentScope.current !== scope) return;
             const formAnswer = parseCloudAgentFormAnswer(request.prompt);
             const nextMessages = appendUniqueMessage(messages, {

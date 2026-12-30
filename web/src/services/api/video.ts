@@ -19,6 +19,7 @@ import { createNovitaVideoTask, pollNovitaVideoTask } from "./video-provider-nov
 import { createOpenAIVideoTask, pollOpenAIVideoTask } from "./video-provider-openai";
 import { createSeedanceTask, isSeedanceConfig, pollSeedanceTask } from "./video-provider-seedance";
 import { createVideoTransport } from "./video-transport";
+import { refreshKKAPIModelConfig } from "@/services/kk-model-capability-sync";
 
 export type { VideoGenerationResult, VideoGenerationTask, VideoGenerationTaskState } from "./video-contracts";
 
@@ -37,6 +38,7 @@ export async function requestVideoGeneration(config: AiConfig, prompt: string, r
 }
 
 export async function createVideoGenerationTask(config: AiConfig, prompt: string, references: ReferenceImage[] = [], videoReferences: ReferenceVideo[] = [], audioReferences: ReferenceAudio[] = [], options?: RequestOptions): Promise<VideoGenerationTask> {
+    config = await refreshKKAPIModelConfig(config, config.model || config.videoModel, options?.signal);
     const selectedModel = (config.model || config.videoModel).trim();
     const requestConfig = resolveModelRequestConfig(config, selectedModel);
     assertVideoConfig(requestConfig, requestConfig.model);

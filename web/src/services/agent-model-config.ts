@@ -2,7 +2,7 @@ import type { AgentCustomModel, CreateAgentRunInput } from "@/services/api/agent
 import type { AgentMemoryCompactRequest } from "@/services/api/agent-memories";
 import { backendProviderConfig } from "@/services/api/generation-task";
 import { encodeChannelModel, logicalModelIDForConfig, modelDisplayName, modelOptionName, resolveModelChannel, resolveModelRequestConfig, selectableModelsByCapability, type AiConfig } from "@/stores/use-config-store";
-import { agentRequestFingerprint } from "@/lib/agent-request-identity";
+import { agentRequestFingerprint, restoreAgentModelRetrySnapshot } from "@/lib/agent-request-identity";
 
 export { agentRequestFingerprint } from "@/lib/agent-request-identity";
 
@@ -55,9 +55,10 @@ export function agentMemoryModelSelection(config: AiConfig, selectedModel: strin
     };
 }
 
-export async function restoreAgentRequestModels(request: CreateAgentRunInput, fingerprint: string | undefined, config: AiConfig): Promise<CreateAgentRunInput> {
+export async function restoreAgentRequestModels(request: CreateAgentRunInput, fingerprint: string | undefined, config: AiConfig, snapshot?: AgentCustomModel[]): Promise<CreateAgentRunInput> {
     if (!fingerprint || request.customModels) return request;
-    const customModels = agentCustomModels(config);
+    const current = agentCustomModels(config);
+    const customModels = snapshot ? restoreAgentModelRetrySnapshot(snapshot, current) : current;
     if (await agentRequestFingerprint(customModels) !== fingerprint) throw new Error("上次请求使用的自定义 API 配置已更改，请恢复原配置后重试，避免重复创建任务");
     return { ...request, customModels };
 }

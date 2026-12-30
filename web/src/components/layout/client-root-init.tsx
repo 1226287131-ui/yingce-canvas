@@ -9,6 +9,8 @@ import { fetchPluginRuntimeState, setUserPluginEnabled } from "@/services/api/pl
 import { usePluginStore } from "@/stores/use-plugin-store";
 import { useUserStore } from "@/stores/use-user-store";
 import { appQueryClient } from "@/lib/query-client";
+import { isKKAPIAutoSyncChannel } from "@/lib/channel-model-catalog";
+import { KK_CAPABILITY_REFRESH_INTERVAL, refreshKKAPIModelCapabilities } from "@/services/kk-model-capability-sync";
 
 export function ClientRootInit({ children }: { children: ReactNode }) {
     const config = useConfigStore((state) => state.config);
@@ -19,6 +21,29 @@ export function ClientRootInit({ children }: { children: ReactNode }) {
     const setRuntimeStatuses = usePluginStore((state) => state.setRuntimeStatuses);
     const setPluginStates = usePluginStore((state) => state.setPluginStates);
     const pluginStoreHydrated = usePluginStore((state) => state.hydrated);
+    const customChannelsEnabled = useUserStore((state) => state.features.customChannelsEnabled);
+    const kkChannels = JSON.stringify(config.channels.filter(isKKAPIAutoSyncChannel).map((channel) => [channel.id, channel.models]));
+
+    useEffect(() => {
+        if (!userId || !customChannelsEnabled || kkChannels === "[]") return;
+        const controller = new AbortController();
+        const refresh = () => {
+            if (document.visibilityState !== "visible") return;
+            void refreshKKAPIModelCapabilities(undefined, controller.signal).catch((error) => {
+                if (!controller.signal.aborted) console.warn("同步 KK 模型参数失败", error);
+            });
+        };
+        refresh();
+        const timer = window.setInterval(refresh, KK_CAPABILITY_REFRESH_INTERVAL);
+        window.addEventListener("focus", refresh);
+        document.addEventListener("visibilitychange", refresh);
+        return () => {
+            controller.abort();
+            window.clearInterval(timer);
+            window.removeEventListener("focus", refresh);
+            document.removeEventListener("visibilitychange", refresh);
+        };
+    }, [customChannelsEnabled, kkChannels, userId]);
 
     useEffect(() => () => {
         usePluginStore.getState().setRuntimeStatuses({});

@@ -28,6 +28,22 @@ tags:
   - name: skills
   - name: workbench
 paths:
+  /ai/models/kk-capabilities:
+    get:
+      tags: [models]
+      summary: 同步 KK 公开文档中的模型参数
+      description: 需要登录和个人渠道功能权限。文档缓存 30 秒，模型条目包含协议、能力配置或配置提示。客户端将参数匹配到已有个人 KK 模型。
+      responses:
+        '200':
+          description: 业务信封中的 data.models 为公开文档转换后的模型数组
+        '401':
+          description: 登录会话不可用
+        '403':
+          description: 个人渠道功能已停用
+        '429':
+          description: 请求超过频率限制
+        '502':
+          description: 公开文档暂时不可读或格式无效
   /projects/{id}/assets/{assetId}/image:
     put:
       tags: [projects, assets]

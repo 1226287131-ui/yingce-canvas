@@ -11,6 +11,23 @@ import (
 )
 
 func RegisterChannelModelRoutes(r *gin.RouterGroup, svc *service.Service) {
+	r.GET("/ai/models/kk-capabilities", func(c *gin.Context) {
+		user, err := currentUser(c, svc)
+		if err != nil {
+			failService(c, err)
+			return
+		}
+		if !enforceRateLimit(c, "kk-model-capabilities:"+user.ID, 120, time.Minute) {
+			return
+		}
+		models, err := svc.KKAPIModelCapabilities(c.Request.Context(), user)
+		if err != nil {
+			failService(c, err)
+			return
+		}
+		c.Header("Cache-Control", "no-store")
+		ok(c, gin.H{"models": models})
+	})
 	r.POST("/ai/models", func(c *gin.Context) {
 		user, err := currentUser(c, svc)
 		if err != nil {

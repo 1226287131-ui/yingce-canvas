@@ -250,6 +250,8 @@ CANVAS_BACKEND_DATA_DIR=/明确的数据目录 ./migrate-schema repair-canvas-re
 
 已自动配置的条目返回 `protocol`、`capabilityConfig` 和 `configurationSource=kk-api`。未收录、能力缺项或协议未启用的条目返回 `configurationNotice`。匹配保留模型 ID 的原始大小写与计费型号，仅对名称大小写作兼容。文档请求限时 10 秒，读取或格式错误返回 502，前端保留原配置。重新拉取会应用最新文档中的协议和能力，保留已有模型定价。
 
+`GET /api/ai/models/kk-capabilities` 使用登录态和个人渠道功能权限，返回公开文档转换后的 `data.models[]`。服务端合并并发读取，成功文档缓存 30 秒，失败冷却 1 秒。客户端在进入应用、页面重新可见及可见期间每 30 秒同步已有个人 KK 模型的能力，图片和视频提交、新建 Agent 轮次准备模型快照时再次读取。各入口复用 1 秒客户端缓存。文档读取失败时，后台同步保留已有配置，新的相关生成请求显示读取错误。Agent 待确认请求保留脱敏参数快照和原摘要，重试时以当前连接凭据还原原始请求并核对摘要。
+
 视频能力的 `references` 增加可选字段 `maxTotalReferences`、`maxTotalVideoDurationSeconds` 和 `maxCombinedVideoDurationSeconds`。正数分别限制全部素材合计数量、参考视频总时长、参考视频与生成视频的合计时长，缺省为未声明。总时长约束下参考视频必须具备有效时长信息。
 
 ### 用户模型目录

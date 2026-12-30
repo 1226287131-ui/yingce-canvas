@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"yingce/backend/internal/model"
 )
 
 const kkAPIModelsURL = "https://docs.kkone.vip/api/models"
@@ -77,6 +79,36 @@ func (s *Service) enrichKKAPIModelCatalog(ctx context.Context, catalog []Channel
 	document, err := fetchKKAPIModelDocument(ctx, doBinary)
 	if err != nil {
 		return nil, err
+	}
+	return s.applyKKAPIModelCatalog(catalog, document.Data), nil
+}
+
+// KKAPIModelCapabilities reads only public documentation. Availability continues
+// to come from the caller's authenticated model list.
+func (s *Service) KKAPIModelCapabilities(ctx context.Context, actor *model.User) ([]ChannelModelCatalogItem, error) {
+	if actor == nil || strings.TrimSpace(actor.ID) == "" {
+		return nil, Unauthorized("请先登录")
+	}
+	if err := s.RequireFeature(FeatureCustomChannels); err != nil {
+		return nil, err
+	}
+	s.initReadCaches()
+	document, err := s.kkAPIDocumentReadCache.Get(ctx, kkAPIModelsURL, func(ctx context.Context) (kkAPIModelCatalog, int, error) {
+		document, err := fetchKKAPIModelDocument(ctx, doBinary)
+		if err != nil {
+			return kkAPIModelCatalog{}, 0, err
+		}
+		encoded, err := json.Marshal(document)
+		return document, len(encoded), err
+	})
+	if err != nil {
+		return nil, err
+	}
+	catalog := make([]ChannelModelCatalogItem, 0, len(document.Data))
+	for _, item := range document.Data {
+		if name := strings.TrimSpace(item.Name); name != "" {
+			catalog = append(catalog, ChannelModelCatalogItem{ID: name})
+		}
 	}
 	return s.applyKKAPIModelCatalog(catalog, document.Data), nil
 }

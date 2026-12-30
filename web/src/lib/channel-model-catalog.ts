@@ -41,6 +41,32 @@ export type ChannelModelCatalogItem = {
 
 type ChannelModelCost = NonNullable<ModelChannel["modelCosts"]>[number];
 
+export function isKKAPIAutoSyncChannel(channel: ModelChannel) {
+    return channel.scope !== "system" && channel.enabled !== false && channel.apiFormat === "openai" && isKKAPIBaseURL(channel.baseUrl) && channel.models.length > 0;
+}
+
+export function applyKKAPIModelCapabilities(channels: ModelChannel[], catalog: ChannelModelCatalogItem[]): ModelChannel[] {
+    const byModel = new Map(catalog.map((item) => [item.id.trim().toLowerCase(), item]));
+    let changed = false;
+    const next = channels.map((channel) => {
+        if (!isKKAPIAutoSyncChannel(channel)) return channel;
+        const matching = channel.models.flatMap((model) => {
+            const item = byModel.get(model.trim().toLowerCase());
+            return item?.configurationSource === "kk-api" ? [{ ...item, id: model }] : [];
+        });
+        if (!matching.length) return channel;
+        const updates = new Map(mergeFetchedChannelModelCosts(channel, matching).map((cost) => [cost.model, cost]));
+        const existing = channel.modelCosts || [];
+        const modelCosts = existing.map((cost) => updates.get(cost.model) || cost);
+        const existingIds = new Set(existing.map((cost) => cost.model));
+        modelCosts.push(...[...updates.values()].filter((cost) => !existingIds.has(cost.model)));
+        if (JSON.stringify(modelCosts) === JSON.stringify(existing)) return channel;
+        changed = true;
+        return { ...channel, modelCosts };
+    });
+    return changed ? next : channels;
+}
+
 export function sanitizeChannelModelCatalogItem(value: unknown): ChannelModelCatalogItem | null {
     if (!value || typeof value !== "object") return null;
     const record = value as Record<string, unknown>;

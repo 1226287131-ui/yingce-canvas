@@ -4,6 +4,7 @@ import { backendProviderConfig } from "../src/services/api/generation-task";
 import type { CreateAgentRunInput } from "../src/services/api/agent";
 import { createModelChannel, defaultConfig, encodeChannelModel } from "../src/stores/use-config-store";
 import { defaultModelCapabilityConfig } from "../src/lib/model-capabilities";
+import { agentModelRetrySnapshot } from "../src/lib/agent-request-identity";
 
 function fixture() {
     const channels = (["text", "image", "video", "audio"] as const).map((capability) => createModelChannel({
@@ -17,6 +18,20 @@ function fixture() {
 }
 
 describe("user API credentials across Agent and ordinary task admission", () => {
+    it("replays original model parameters after automatic documentation updates", async () => {
+        const config = fixture();
+        const snapshot = agentCustomModels(config);
+        const fingerprint = await agentRequestFingerprint(snapshot);
+        const redacted = JSON.parse(JSON.stringify(agentModelRetrySnapshot(snapshot)));
+        const updated = structuredClone(config);
+        updated.channels[1]!.modelCosts![0]!.capabilityConfig = defaultModelCapabilityConfig("openai-image", "my-image");
+        updated.channels[1]!.modelCosts![0]!.capabilityConfig!.image!.references.maxImages = 25;
+        updated.channels[1]!.modelCosts![0]!.displayName = "Updated documented name";
+        const request: CreateAgentRunInput = { canvasId: "canvas", prompt: "continue", idempotencyKey: "original-parameters" };
+        expect((await restoreAgentRequestModels(request, fingerprint, updated, redacted)).customModels).toEqual(snapshot);
+        const changedKey = { ...updated, channels: updated.channels.map((channel) => ({ ...channel, apiKey: "changed-key" })) };
+        await expect(restoreAgentRequestModels(request, fingerprint, changedKey, redacted)).rejects.toThrow("配置已更改");
+    });
     for (const [apiFormat, interfaceType] of [["openai", "chat-completion"], ["claude", "claude-api"], ["gemini", "gemini-generate-content"]] as const) {
         it(`includes manually added ${apiFormat} text models in the admitted catalog`, async () => {
             const channel = createModelChannel({

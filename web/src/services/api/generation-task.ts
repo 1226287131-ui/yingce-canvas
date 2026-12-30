@@ -16,6 +16,7 @@ import type { ReferenceAudio, ReferenceVideo } from "@/types/media";
 import { buildBackendToolRequests, type ResponseFunctionTool, type ResponseInputMessage, type ToolChoice, type ToolResponseResult } from "@/services/api/image";
 import { assertAgentExchangeBudget } from "@/lib/canvas/agent-context-budget";
 import { runGenerationPreparation } from "@/lib/generation-preparation";
+import { refreshKKAPIModelConfig } from "@/services/kk-model-capability-sync";
 
 export { logicalModelIDForConfig };
 
@@ -99,6 +100,7 @@ export async function runBackendGenerationTask(
     dependencies: GenerationTaskDependencies = defaultDependencies,
 ) {
     throwIfAborted(signal);
+    if (mode === "image" || mode === "video") config = await refreshKKAPIModelConfig(config, config.model, signal);
     assertClientPromptLimit(mode, prompt, config, metadata);
     assertBackendRuntimeConfigured(config, mode);
     const prepared = await prepareGenerationReferences({ config, mode, referenceImages, referenceVideos, referenceAudios, mask, signal });
@@ -113,6 +115,7 @@ export async function submitBackendGenerationTask(
     dependencies: GenerationTaskDependencies = defaultDependencies,
 ): Promise<GenerationTask> {
     throwIfAborted(options.signal);
+    if (options.mode === "image" || options.mode === "video") options = { ...options, config: await refreshKKAPIModelConfig(options.config, options.config.model, options.signal) };
     assertClientPromptLimit(options.mode, options.prompt, options.config, options.metadata);
     assertBackendRuntimeConfigured(options.config, options.mode);
     const prepared = await prepareGenerationReferences(options);
@@ -187,6 +190,7 @@ export async function runBackendToolGenerationTask(options: BackendToolGeneratio
 export async function runBackendGenerationTaskBatch(options: BackendGenerationTaskOptions & { count: number }, dependencies: GenerationTaskDependencies = defaultDependencies) {
     const count = Math.max(1, Math.min(15, Math.floor(Number(options.count)) || 1));
     throwIfAborted(options.signal);
+    if (options.mode === "image" || options.mode === "video") options = { ...options, config: await refreshKKAPIModelConfig(options.config, options.config.model, options.signal) };
     assertClientPromptLimit(options.mode, options.prompt, options.config, options.metadata);
     if (options.retryContextsByBatchIndex && options.retryContextsByBatchIndex.length !== count) throw new Error("生成重试批次任务数量不匹配");
     const prepared = await prepareGenerationReferences(options);
@@ -289,6 +293,7 @@ async function createBackendGenerationTask(options: BackendGenerationTaskOptions
 
 export async function prepareBackendGenerationTask(options: BackendGenerationTaskOptions): Promise<CreateTaskInput> {
     throwIfAborted(options.signal);
+    if (options.mode === "image" || options.mode === "video") options = { ...options, config: await refreshKKAPIModelConfig(options.config, options.config.model, options.signal) };
     assertClientPromptLimit(options.mode, options.prompt, options.config, options.metadata);
     assertBackendRuntimeConfigured(options.config, options.mode);
     const prepared = await prepareGenerationReferences(options);

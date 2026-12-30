@@ -12,6 +12,8 @@ import (
 	"testing"
 	"time"
 
+	"yingce/backend/internal/model"
+	"yingce/backend/internal/platform"
 	"yingce/backend/internal/protocol"
 )
 
@@ -38,6 +40,69 @@ func TestKKAPIBaseURL(t *testing.T) {
 		if isKKAPIBaseURL(value) {
 			t.Errorf("unrelated URL matched KK: %s", value)
 		}
+	}
+}
+
+func TestKKAPICapabilityRefreshUsesCachedDocumentAndCurrentProtocols(t *testing.T) {
+	svc, _ := newFeatureAvailabilityTestService(t)
+	svc.pluginRuntime = kkAPITestService(t).pluginRuntime
+	svc.initReadCaches()
+	document := kkAPITestDocument(t)
+	load := func(ctx context.Context) (kkAPIModelCatalog, int, error) {
+		return document, 1 << 20, nil
+	}
+	if _, err := svc.kkAPIDocumentReadCache.Get(context.Background(), kkAPIModelsURL, load); err != nil {
+		t.Fatal(err)
+	}
+	actor := &model.User{ID: "kk-capability-user"}
+	first, err := svc.KKAPIModelCapabilities(context.Background(), actor)
+	if err != nil || len(first) != len(document.Data) {
+		t.Fatalf("capabilities = %d, err = %v", len(first), err)
+	}
+	for _, item := range first {
+		if item.ConfigurationSource != "kk-api" || item.CapabilityConfig == nil {
+			t.Fatalf("documented model was not configured: %#v", item)
+		}
+	}
+	// Protocol availability is evaluated on each request, independently of the
+	// cached public document and previously returned capability objects.
+	registry, err := protocol.NewRegistry()
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc.pluginRuntime = &pluginRuntime{registry: registry}
+	second, err := svc.KKAPIModelCapabilities(context.Background(), actor)
+	if err != nil || len(second) != len(first) {
+		t.Fatalf("second capabilities = %d, err = %v", len(second), err)
+	}
+	if second[0].Protocol != "" || second[0].ConfigurationNotice == "" || first[0].Protocol == "" {
+		t.Fatal("cached document reused a previous protocol or capability result")
+	}
+	svc.pluginRuntime = kkAPITestService(t).pluginRuntime
+	svc.kkAPIDocumentReadCache.Clear()
+	document.Data = document.Data[:1]
+	document.Data[0].DefaultRatio = "9:16"
+	if _, err := svc.kkAPIDocumentReadCache.Get(context.Background(), kkAPIModelsURL, load); err != nil {
+		t.Fatal(err)
+	}
+	third, err := svc.KKAPIModelCapabilities(context.Background(), actor)
+	if err != nil || len(third) != 1 || third[0].CapabilityConfig.Video == nil || third[0].CapabilityConfig.Video.DefaultRatio != "9:16" {
+		t.Fatalf("updated documentation was not applied: %#v, err = %v", third, err)
+	}
+}
+
+func TestKKAPICapabilityRefreshRequiresUserAndFeature(t *testing.T) {
+	svc, _ := newFeatureAvailabilityTestService(t)
+	if _, err := svc.KKAPIModelCapabilities(context.Background(), nil); err == nil {
+		t.Fatal("anonymous capability request was accepted")
+	}
+	features := platform.DefaultFeatureAvailability()
+	features.CustomChannelsEnabled = false
+	if _, err := svc.UpdateFeatureAvailability(&model.User{ID: "kk-admin", Role: model.UserRoleAdmin}, features); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.KKAPIModelCapabilities(context.Background(), &model.User{ID: "kk-user"}); err == nil {
+		t.Fatal("disabled personal channels still allowed capability reads")
 	}
 }
 

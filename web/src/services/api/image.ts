@@ -9,6 +9,7 @@ import { buildGeminiImageGenerationConfig, parseGeminiImageDataUrl, type GeminiI
 import { isVolcengineArkImageProtocol } from "@/lib/model-protocols";
 import { runBackendGenerationTask } from "@/services/api/generation-task";
 import { aiApiUrl, aiHeaders, imageChannelTransport, postChannelJSON, postGeminiJSON, postVolcengineArkImage } from "@/services/api/image-transport";
+import { refreshKKAPIModelConfig } from "@/services/kk-model-capability-sync";
 
 const IMAGE_OUTPUT_FORMAT = "png";
 import type { AiTextMessage, GeminiPart, ImageApiResponse, RequestOptions, ResponseApiPayload, ResponseFunctionTool, ResponseInputMessage, ToolChoice, ToolResponseResult } from "@/services/api/image-contracts";
@@ -57,6 +58,7 @@ async function requestGeminiImagesOnce(config: AiConfig, prompt: string, referen
 }
 
 export async function requestGeneration(config: AiConfig, prompt: string, options?: RequestOptions) {
+    config = await refreshKKAPIModelConfig(config, config.model || config.imageModel, options?.signal);
     const selectedModel = config.model || config.imageModel;
     const requestConfig = resolveModelRequestConfig(config, selectedModel);
     const imageProfile = modelCapabilityConfigFor(config, selectedModel).image!;
@@ -139,6 +141,7 @@ async function grokImageInputURL(image: ReferenceImage) {
 }
 
 export async function requestEdit(config: AiConfig, prompt: string, references: ReferenceImage[], mask?: ReferenceImage, options?: RequestOptions) {
+    config = await refreshKKAPIModelConfig(config, config.model || config.imageModel, options?.signal);
     const selectedModel = config.model || config.imageModel;
     const requestConfig = resolveModelRequestConfig(config, selectedModel);
     const imageProfile = modelCapabilityConfigFor(config, selectedModel).image!;

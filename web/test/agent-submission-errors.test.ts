@@ -49,6 +49,7 @@ export function fixture(status = 400) {
     const nanoid = () => "local-" + ++sequence;
     const getAgentCapabilities = async () => ({ permissionModes: [permissionMode], skills: true });
     const prepareCanvasForCloudAction = async () => {};
+    const refreshKKAPIModelCapabilities = async (config) => config;
     const agentCustomModels = () => [];
     const agentModelSelection = () => ({ logicalModelId: selectedModel });
     const modelOptionName = (model) => model;

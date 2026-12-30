@@ -1,8 +1,8 @@
 import { localForageStorageForScope } from "@/lib/localforage-storage";
 import { markdownPlainText } from "@/lib/markdown-plain-text";
 import { getActiveUserScope } from "@/lib/user-scope";
-import type { AgentPermissionMode, AgentRun } from "@/services/api/agent";
-import { agentRequestFingerprint } from "@/lib/agent-request-identity";
+import type { AgentCustomModel, AgentPermissionMode, AgentRun } from "@/services/api/agent";
+import { agentModelRetrySnapshot, agentRequestFingerprint } from "@/lib/agent-request-identity";
 
 export type CloudAgentMessagePresentation = {
     displayText?: string;
@@ -48,6 +48,7 @@ export type CloudAgentPendingSubmission = CloudAgentMessagePresentation & {
     key: string;
     request?: import("@/services/api/agent").CreateAgentRunInput;
     customModelsFingerprint?: string;
+    customModelSnapshot?: AgentCustomModel[];
     parentRunId?: string;
     messageId?: string;
 };
@@ -95,9 +96,10 @@ export async function loadCloudAgentPendingSubmission(canvasId: string, conversa
         if (!parsed || typeof parsed.fingerprint !== "string" || typeof parsed.key !== "string" || parsed.key.length < 8) throw new Error("invalid identity");
         if (parsed.request !== undefined && (!parsed.request || parsed.request.idempotencyKey !== parsed.key || parsed.request.canvasId !== canvasId || typeof parsed.request.prompt !== "string")) throw new Error("invalid request");
         if (parsed.customModelsFingerprint !== undefined && (typeof parsed.customModelsFingerprint !== "string" || !/^[a-f0-9]{64}$/.test(parsed.customModelsFingerprint))) throw new Error("invalid model snapshot");
+        if (parsed.customModelSnapshot !== undefined && (!Array.isArray(parsed.customModelSnapshot) || parsed.customModelSnapshot.some((model) => !model || typeof model.id !== "string" || !model.config || typeof model.config !== "object" || Array.isArray(model.config)))) throw new Error("invalid model snapshot");
         if (parsed.parentRunId !== undefined && typeof parsed.parentRunId !== "string") throw new Error("invalid parent");
         if (parsed.messageId !== undefined && typeof parsed.messageId !== "string") throw new Error("invalid message");
-        return { fingerprint: parsed.fingerprint, key: parsed.key, request: parsed.request, customModelsFingerprint: parsed.customModelsFingerprint, parentRunId: parsed.parentRunId, messageId: parsed.messageId, displayText: parsed.displayText, canvasReferenceNodeId: parsed.canvasReferenceNodeId } satisfies CloudAgentPendingSubmission;
+        return { fingerprint: parsed.fingerprint, key: parsed.key, request: parsed.request, customModelsFingerprint: parsed.customModelsFingerprint, customModelSnapshot: parsed.customModelSnapshot, parentRunId: parsed.parentRunId, messageId: parsed.messageId, displayText: parsed.displayText, canvasReferenceNodeId: parsed.canvasReferenceNodeId } satisfies CloudAgentPendingSubmission;
     } catch {
         throw new Error("待确认请求记录损坏，已暂停本对话发送；请先在任务中心核对原运行，不要直接重复生成");
     }
@@ -107,7 +109,7 @@ export async function saveCloudAgentPendingSubmission(canvasId: string, conversa
     if (!canvasId || !conversationId) throw new Error("缺少 Agent 对话范围，无法保存幂等提交");
     const scope = getActiveUserScope();
     const { customModels, ...request } = pending.request || {};
-    const safe = { ...pending, ...(pending.request ? { request } : {}), ...(customModels ? { customModelsFingerprint: await agentRequestFingerprint(customModels) } : {}) };
+    const safe = { ...pending, ...(pending.request ? { request } : {}), ...(customModels ? { customModelsFingerprint: await agentRequestFingerprint(customModels), customModelSnapshot: agentModelRetrySnapshot(customModels) } : {}) };
     await localForageStorageForScope(scope).setItem(pendingStorageKey(canvasId, conversationId), JSON.stringify(safe));
 }
 
